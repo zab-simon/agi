@@ -80,7 +80,15 @@ const SECTION_DEFS = [
 
 function todo(v){ return (v===null||v===undefined||v==="TODO"||v==="") ; }
 function val(v, fallback){ return todo(v) ? '<span class="todo">TODO</span>' : v; }
-function money(v, tag){ return todo(v) ? '<span class="todo">TODO</span>' : `$${v}${tag||''}`; }
+function fmtMoney(n){
+  if(todo(n)) return null;
+  const abs = Math.abs(n);
+  if(abs>=1e12) return (n/1e12).toFixed(abs%1e12===0?0:1)+'T';
+  if(abs>=1e9) return (n/1e9).toFixed(abs%1e9===0?0:1)+'B';
+  if(abs>=1e6) return (n/1e6).toFixed(abs%1e6===0?0:1)+'m';
+  return n.toLocaleString();
+}
+function money(v, tag){ const f = fmtMoney(v); return f===null ? '<span class="todo">TODO</span>' : `$${f}${tag||''}`; }
 
 async function loadData(){
   const res = await fetch('deck.schema.json', {cache:'no-store'});
@@ -137,15 +145,20 @@ function renderTeam(d){
   const t = d.team||{};
   const core = t.core||[];
   const adv = (t.boards&&t.boards.advisory)||[];
+  const clients = d.clients||[];
+  const memberCard = m => `<div class="card">
+      <div style="font-weight:700">${val(m.name)}</div>
+      <div style="font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;margin:2px 0 6px">${val(m.role)}</div>
+      ${(m.wins&&m.wins.length)?`<ul style="margin:0;padding-left:16px;font-size:12px;color:var(--muted)">${m.wins.map(w=>`<li>${w}</li>`).join('')}</ul>`:''}
+    </div>`;
   return `<section id="sec-team"><h2>Team</h2>
-    <div class="row">
-      <div class="card"><b>Core</b><table>
-        ${core.map(m=>`<tr><td>${val(m.name)}</td><td>${val(m.role)}</td></tr>`).join('')}
-      </table></div>
-      <div class="card"><b>Advisory board</b><table>
-        ${adv.length?adv.map(m=>`<tr><td>${val(m.name)}</td><td>${val(m.role)}</td></tr>`).join(''):'<tr><td class="todo">TODO</td></tr>'}
-      </table></div>
-    </div></section>`;
+    <div style="font-size:12px;color:var(--muted);margin-bottom:8px">Core</div>
+    <div class="row">${core.map(memberCard).join('')}</div>
+    <div style="font-size:12px;color:var(--muted);margin:18px 0 8px">Advisory board</div>
+    <div class="row">${adv.length?adv.map(memberCard).join(''):'<span class="todo">TODO</span>'}</div>
+    <div style="font-size:12px;color:var(--muted);margin:18px 0 8px">Clients</div>
+    <div class="row">${clients.length?clients.map(c=>`<div class="pill">${val(c.name)}${c.status&&!todo(c.status)?' · '+c.status:''}</div>`).join(''):'<span class="todo">TODO</span>'}</div>
+  </section>`;
 }
 
 function renderTraction(d){
@@ -170,7 +183,24 @@ function renderMarket(d){
       Monopoly target: <b>${m.monopolyTargetPct??'TODO'}%</b>
       (pessimistic probability ≈${((m.monopolyProbabilityPessimistic||0)*100).toFixed(0)}%)
     </div>
+    ${m.note?`<div style="margin-top:10px;font-size:12px;color:var(--muted)">${m.note}</div>`:''}
   </section>`;
+}
+
+function renderFundDistribution(d){
+  const f = d.fundDistribution||{};
+  const dep = f.deploy||{};
+  const bd = dep.breakdown||{};
+  const keys = Object.keys(bd);
+  return `<div class="card" style="margin-top:14px">
+    <b>Fund distribution</b>
+    <div style="font-size:12px;color:var(--muted);margin:6px 0">
+      Reserves ${f.reservesPct??'TODO'}% (main ${f.mainReservePct??'TODO'}% + backup ${f.backupReservePct??'TODO'}%) ·
+      Deploy ${dep.totalPct??'TODO'}%
+    </div>
+    ${keys.length?`<div class="row">${keys.map(k=>`<div class="pill">${k}: ${bd[k]}%</div>`).join('')}</div>`:''}
+    ${dep.note?`<div style="font-size:12px;color:var(--muted);margin-top:6px">${dep.note}</div>`:''}
+  </div>`;
 }
 
 function sliderCompute(check, valuation, equityPct){
@@ -193,6 +223,7 @@ function renderAsk(d, investor){
       Instrument: ${val(a.instrument)} — Votes retained: <b>${a.votesRetained??'TODO'}%</b> —
       Board control: <b>${a.boardControlPct??'TODO'}%</b>
     </div>
+    ${renderFundDistribution(d)}
     <div class="card" style="margin-top:16px">
       <b>Your position (interactive)</b>
       <div style="margin-top:10px">
