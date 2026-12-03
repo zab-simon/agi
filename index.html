@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGI Labs — Dynamic Deck</title>
+<style>
+  :root{
+    --bg:#f5f4f0; --panel:#ffffff; --accent:#E84B14; --text:#0a0a0a;
+    --muted:#6b6b66; --border:#e4e2db; --good:#2f7d4f; --warn:#b8860b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.5}
+  header{position:sticky;top:0;background:var(--panel);border-bottom:1px solid var(--border);
+    padding:14px 24px;display:flex;align-items:center;gap:16px;z-index:50;flex-wrap:wrap}
+  header h1{font-size:15px;margin:0;font-weight:700;letter-spacing:.02em}
+  header .tagline{font-size:12px;color:var(--muted);flex:1}
+  nav{display:flex;gap:4px;flex-wrap:wrap}
+  nav button{font-size:11px;padding:5px 10px;border:1px solid var(--border);background:transparent;
+    border-radius:6px;cursor:pointer;color:var(--text)}
+  nav button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .ctrl{display:flex;gap:6px;align-items:center;font-size:11px}
+  select{font-size:11px;padding:4px 6px;border-radius:6px;border:1px solid var(--border)}
+  main{max-width:900px;margin:0 auto;padding:24px}
+  section{background:var(--panel);border:1px solid var(--border);border-radius:12px;
+    padding:28px;margin-bottom:20px;scroll-margin-top:70px}
+  section h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);
+    margin:0 0 14px}
+  .todo{color:var(--warn);font-style:italic;font-size:13px}
+  .row{display:flex;gap:16px;flex-wrap:wrap}
+  .card{flex:1;min-width:200px;border:1px solid var(--border);border-radius:10px;padding:14px;background:#fafaf8}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  td,th{padding:6px 8px;border-bottom:1px solid var(--border);text-align:left}
+  .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;background:#eee;margin:2px}
+  .objI{font-weight:600}
+  .hidden-sec{display:none}
+  input[type=range]{width:100%;height:2px;accent-color:var(--accent)}
+  .slider-out{font-weight:700;font-size:16px;color:var(--accent)}
+  footer{text-align:center;font-size:11px;color:var(--muted);padding:30px}
+  .err{color:#b00020;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1 id="h-company">AGI Labs</h1>
+  <div class="tagline" id="h-tagline">—</div>
+  <nav id="jumpnav"></nav>
+  <div class="ctrl">
+    <label>Lang</label>
+    <select id="langSel"></select>
+  </div>
+  <div class="ctrl">
+    <label>Audience</label>
+    <select id="audSel">
+      <option value="investor">Investor</option>
+      <option value="advisory">Advisory</option>
+      <option value="chinaExpert">China expert</option>
+    </select>
+  </div>
+</header>
+
+<main id="app"><div class="todo">Loading deck.schema.json…</div></main>
+
+<footer>AGI Labs — dynamic deck v1 — source: deck.schema.json</footer>
+
+<script>
+const SECTION_DEFS = [
+  {id:"thesis", title:"Thesis"},
+  {id:"products", title:"Products"},
+  {id:"team", title:"Team"},
+  {id:"traction", title:"Traction"},
+  {id:"market", title:"Market"},
+  {id:"ask", title:"Ask"},
+  {id:"objectivesSpace", title:"Objectives"},
+  {id:"urgency", title:"Urgency"},
+  {id:"roadmap", title:"Roadmap"}
+];
+
+function todo(v){ return (v===null||v===undefined||v==="TODO"||v==="") ; }
+function val(v, fallback){ return todo(v) ? '<span class="todo">TODO</span>' : v; }
+function money(v, tag){ return todo(v) ? '<span class="todo">TODO</span>' : `$${v}${tag||''}`; }
+
+async function loadData(){
+  const res = await fetch('deck.schema.json', {cache:'no-store'});
+  if(!res.ok) throw new Error('deck.schema.json not found');
+  return res.json();
+}
+
+function visibleSections(data, audience){
+  const tier = (data.access && data.access.tiers && data.access.tiers[audience]) || SECTION_DEFS.map(s=>s.id);
+  return SECTION_DEFS.filter(s => tier.some(t => t===s.id || (typeof t==='string' && t.startsWith(s.id))));
+}
+
+function renderNav(sections, active){
+  const nav = document.getElementById('jumpnav');
+  nav.innerHTML = sections.map(s=>`<button data-sec="${s.id}">${s.title}</button>`).join('');
+  nav.querySelectorAll('button').forEach(b=>{
+    b.onclick = ()=> document.getElementById('sec-'+b.dataset.sec).scrollIntoView({behavior:'smooth'});
+  });
+}
+
+function renderThesis(d){
+  const t = d.thesis || {};
+  const blocks = ["agiFirst","asiFirst","rsi","swarmIntelligence"];
+  const labels = {agiFirst:"AGI 1st", asiFirst:"ASI 1st", rsi:"RSI (recursive self-improvement)", swarmIntelligence:"Swarm Intelligence"};
+  return `
+  <section id="sec-thesis">
+    <h2>Thesis — AGI 1st · ASI 1st · RSI · Swarm Intelligence</h2>
+    <div class="row">
+      ${blocks.map(k=>{
+        const b = t[k]||{};
+        return `<div class="card">
+          <div style="font-weight:700;margin-bottom:6px">${labels[k]}</div>
+          <div style="font-size:13px">${val(b.claim)}</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:6px">${val(b.why)}</div>
+        </div>`;
+      }).join('')}
+    </div>
+    <div style="margin-top:14px;font-size:13px">
+      vs ${(t.edgeVsIncumbents&&t.edgeVsIncumbents.vs||[]).join(', ')||'<span class="todo">TODO</span>'} —
+      edge factor: <b>${val(t.edgeVsIncumbents&&t.edgeVsIncumbents.factor)}</b>
+    </div>
+  </section>`;
+}
+
+function renderProducts(d){
+  const p = d.products||[];
+  return `<section id="sec-products"><h2>Products</h2>
+    <table><tr><th>Name</th><th>One-liner</th><th>Status</th></tr>
+    ${p.map(x=>`<tr><td>${val(x.name)}</td><td>${val(x.oneLiner)}</td><td>${val(x.status)}</td></tr>`).join('')}
+    </table></section>`;
+}
+
+function renderTeam(d){
+  const t = d.team||{};
+  const core = t.core||[];
+  const adv = (t.boards&&t.boards.advisory)||[];
+  return `<section id="sec-team"><h2>Team</h2>
+    <div class="row">
+      <div class="card"><b>Core</b><table>
+        ${core.map(m=>`<tr><td>${val(m.name)}</td><td>${val(m.role)}</td></tr>`).join('')}
+      </table></div>
+      <div class="card"><b>Advisory board</b><table>
+        ${adv.length?adv.map(m=>`<tr><td>${val(m.name)}</td><td>${val(m.role)}</td></tr>`).join(''):'<tr><td class="todo">TODO</td></tr>'}
+      </table></div>
+    </div></section>`;
+}
+
+function renderTraction(d){
+  const tr = d.traction||{};
+  const nums = tr.numbers||{};
+  const keys = Object.keys(nums);
+  return `<section id="sec-traction"><h2>Traction</h2>
+    ${keys.length? `<div class="row">${keys.map(k=>`<div class="card"><div style="font-size:12px;color:var(--muted)">${k}</div><div style="font-size:20px;font-weight:700">${nums[k]}</div></div>`).join('')}</div>` : '<span class="todo">TODO — no numbers yet</span>'}
+  </section>`;
+}
+
+function renderMarket(d){
+  const m = d.market||{};
+  return `<section id="sec-market"><h2>Market</h2>
+    <div class="row">
+      <div class="card">TAM ${money(m.tam_v,'v')}</div>
+      <div class="card">SAM ${money(m.sam_v,'v')}</div>
+      <div class="card">SOM ${money(m.som_v,'v')}</div>
+    </div>
+    <div style="margin-top:10px;font-size:13px">
+      Target segment: ${val(m.targetSegment)} —
+      Monopoly target: <b>${m.monopolyTargetPct??'TODO'}%</b>
+      (pessimistic probability ≈${((m.monopolyProbabilityPessimistic||0)*100).toFixed(0)}%)
+    </div>
+  </section>`;
+}
+
+function sliderCompute(check, valuation, equityPct){
+  if(!check||!valuation) return null;
+  const ownershipFromCheck = check/valuation;
+  return ownershipFromCheck;
+}
+
+function renderAsk(d, investor){
+  const a = d.ask||{};
+  const inv = investor||{};
+  const sliders = inv.sliders||{};
+  return `<section id="sec-ask"><h2>Ask</h2>
+    <div class="row">
+      <div class="card">Round ${money(a.round_i,'i')}</div>
+      <div class="card">Valuation ${money(a.valuation_v,'v')}</div>
+      <div class="card">Equity offered: ${val(a.equityOffered)}</div>
+    </div>
+    <div style="margin-top:14px;font-size:13px">
+      Instrument: ${val(a.instrument)} — Votes retained: <b>${a.votesRetained??'TODO'}%</b> —
+      Board control: <b>${a.boardControlPct??'TODO'}%</b>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <b>Your position (interactive)</b>
+      <div style="margin-top:10px">
+        <label style="font-size:12px">Check size ($)</label>
+        <input type="range" id="sl-check" min="0" max="50000000" step="100000" value="${sliders.check_i||1000000}">
+        <div id="out-check" class="slider-out"></div>
+      </div>
+      <div style="margin-top:10px">
+        <label style="font-size:12px">Valuation ($)</label>
+        <input type="range" id="sl-val" min="1000000" max="2000000000" step="1000000" value="${sliders.valuation_v||a.valuation_v||20000000}">
+        <div id="out-val" class="slider-out"></div>
+      </div>
+      <div style="margin-top:10px;font-size:13px">Implied ownership: <span id="out-own" class="slider-out">—</span></div>
+      <div style="margin-top:6px;font-size:12px;color:var(--muted)">Live IPO outcome needs a target IPO valuation — <span class="todo">TODO</span> in schema's market/exit fields.</div>
+    </div>
+  </section>`;
+}
+
+function renderObjectives(d){
+  const o = d.objectivesSpace||{};
+  return `<section id="sec-objectivesSpace"><h2>Vectors · Objectives · Space</h2>
+    <table>
+      <tr><td class="objI">I</td><td>Time to Close/Fund/Wire: ${val(o.I_speed&&o.I_speed.ttc)} / ${val(o.I_speed&&o.I_speed.ttf)} / ${val(o.I_speed&&o.I_speed.ttw)}</td></tr>
+      <tr><td class="objI">II</td><td>Term sheet: ${val(o.II_termSheet)}</td></tr>
+      <tr><td class="objI">III</td><td>Control at IPO / after: ${val(o.III_control&&o.III_control.atIPO)} / ${val(o.III_control&&o.III_control.afterIPO)}</td></tr>
+      <tr><td class="objI">IV</td><td>Monopoly target: ${o.IV_monopoly?o.IV_monopoly.pct:'TODO'}% (pessimistic ${o.IV_monopoly?(o.IV_monopoly.probabilityPessimistic*100).toFixed(0):'TODO'}%)</td></tr>
+      <tr><td class="objI">V</td><td>Investor becomes champion: ${val(o.V_investorChampion)}</td></tr>
+      <tr><td class="objI">VI</td><td>Structure: ${val(o.VI_structure)}<br>Timing: ${val(o.VI_timing)}</td></tr>
+    </table>
+  </section>`;
+}
+
+function renderUrgency(d){
+  const u = d.urgency||{};
+  return `<section id="sec-urgency"><h2>Urgency</h2>
+    <div class="row">
+      <div class="card">Seats: ${val(u.seatsTaken)} / ${val(u.seatsTotal)}</div>
+      <div class="card">Deadline: ${val(u.deadline)}</div>
+      <div class="card">Who's in: ${(u.whoIsIn&&u.whoIsIn.length)?u.whoIsIn.join(', '):'<span class="todo">TODO</span>'}</div>
+    </div>
+  </section>`;
+}
+
+function renderRoadmap(d){
+  return `<section id="sec-roadmap"><h2>Roadmap</h2>
+    <div class="todo">TODO — pull from roadmap_v1.md / architecture_v1.md snapshots</div>
+  </section>`;
+}
+
+const RENDERERS = {
+  thesis: renderThesis, products: renderProducts, team: renderTeam,
+  traction: renderTraction, market: renderMarket, ask: renderAsk,
+  objectivesSpace: renderObjectives, urgency: renderUrgency, roadmap: renderRoadmap
+};
+
+function wireSliders(data){
+  const c = document.getElementById('sl-check');
+  const v = document.getElementById('sl-val');
+  if(!c||!v) return;
+  const update = ()=>{
+    const check = +c.value, valn = +v.value;
+    document.getElementById('out-check').textContent = '$'+check.toLocaleString();
+    document.getElementById('out-val').textContent = '$'+valn.toLocaleString();
+    const own = sliderCompute(check, valn);
+    document.getElementById('out-own').textContent = own ? (own*100).toFixed(2)+'%' : '—';
+  };
+  c.oninput = update; v.oninput = update; update();
+}
+
+function populateLangSel(data){
+  const sel = document.getElementById('langSel');
+  const i18n = data.i18n||{available:['en'], default:'en'};
+  sel.innerHTML = i18n.available.map(l=>`<option value="${l}">${l.toUpperCase()}</option>`).join('');
+  sel.value = i18n.default;
+}
+
+async function render(){
+  const app = document.getElementById('app');
+  let data;
+  try{
+    data = await loadData();
+  }catch(e){
+    app.innerHTML = `<div class="err">Could not load deck.schema.json — ${e.message}</div>`;
+    return;
+  }
+
+  document.getElementById('h-company').textContent = data.meta?.company || 'AGI Labs';
+  document.getElementById('h-tagline').textContent = todo(data.meta?.tagline) ? '' : data.meta.tagline;
+  populateLangSel(data);
+
+  const audSel = document.getElementById('audSel');
+  const draw = ()=>{
+    const audience = audSel.value;
+    const sections = visibleSections(data, audience);
+    renderNav(sections, sections[0]?.id);
+    const investor = (data.investors&&data.investors[0]) || null;
+    app.innerHTML = sections.map(s=>{
+      const fn = RENDERERS[s.id];
+      return fn ? fn(data, investor) : '';
+    }).join('');
+    wireSliders(data);
+  };
+  audSel.onchange = draw;
+  draw();
+}
+
+render();
+</script>
+</body>
+</html>

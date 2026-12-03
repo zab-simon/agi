@@ -1,0 +1,125 @@
+{
+  "meta": {
+    "version": "v1",
+    "lastUpdated": "2026-12-02",
+    "company": "AGI Labs",
+    "founder": "Simon Zab",
+    "tagline": "AGI 1st ASI 1st RSI Cores with Self Org Swarm Intelligence with Self-Replication can Foresight serve universal 1st brain can replace and leverage any unit and organization in universe",
+    "coreArchitecture": "AGI (byte-native, non-transformer)"
+  },
+
+  "i18n": {
+    "default": "en",
+    "available": ["en", "de", "ru", "zh"],
+    "visibleTo": {
+      "investor": ["en", "de"],
+      "advisory": ["en", "de", "ru", "zh"],
+      "chinaExpert": ["en", "zh"]
+    }
+  },
+
+  "design": {
+    "theme": "default",
+    "logo": "TODO",
+    "colors": { "bg": "#f5f4f0", "accent": "#E84B14", "text": "#0a0a0a" },
+    "fonts": { "mono": "Courier", "sans": "TODO" },
+    "perInvestorThemeOptIn": true,
+    "mood": ["calm", "joy", "relax", "curiosity", "FOMO"],
+    "forbidden": ["fear"]
+  },
+
+  "thesis": {
+    "spine": ["agiFirst", "asiFirst", "rsi", "swarmIntelligence"],
+    "agiFirst":  { "claim": "AGI 1st", "why": "TODO", "proof": [], "numbers": {} },
+    "asiFirst":  { "claim": "ASI 1st", "why": "TODO", "proof": [], "numbers": {} },
+    "rsi":       { "claim": "RSI Cores", "why": "TODO", "proof": [], "numbers": {} },
+    "swarmIntelligence": { "claim": "Self Org Swarm Intelligence with Self-Replication", "why": "TODO", "proof": [], "numbers": {} },
+    "edgeVsIncumbents": { "vs": ["Google/Alphabet", "Revolut", "others"], "factor": "10^N", "note": "TODO" }
+  },
+
+  "products": [
+    { "name": "Physical robotics", "oneLiner": "TODO", "status": "idea|poc|mvp|pilot|live", "metrics": {} },
+    { "name": "Architecture engineering models", "oneLiner": "TODO", "status": "idea|poc|mvp|pilot|live", "metrics": {} },
+    { "name": "Build brains", "oneLiner": "TODO", "status": "idea|poc|mvp|pilot|live", "metrics": {} },
+    { "name": "Social intel", "oneLiner": "TODO", "status": "idea|poc|mvp|pilot|live", "metrics": {} }
+  ],
+
+  "team": {
+    "core": [
+      { "name": "Simon Zab", "role": "Founder & CEO", "wins": [], "link": "", "photo": "" }
+    ],
+    "boards": {
+      "advisory": [ { "name": "TODO", "role": "", "wins": [], "link": "", "photo": "" } ],
+      "supervisory": []
+    }
+  },
+
+  "clients": [
+    { "name": "TODO", "preNDA": true, "engagement": "pilot|mvp|poc", "status": "TODO", "value_c": null }
+  ],
+
+  "traction": { "numbers": {}, "charts": [] },
+
+  "market": {
+    "tam_v": null, "sam_v": null, "som_v": null,
+    "targetSegment": "TODO",
+    "monopolyTargetPct": 90,
+    "monopolyProbabilityPessimistic": 0.90
+  },
+
+  "ask": {
+    "round_i": null,
+    "valuation_v": null,
+    "equityOffered": "TODO",
+    "instrument": "stille Beteiligung (investor-chosen option)",
+    "votesRetained": 100,
+    "boardControlPct": 100,
+    "termSheet": { "params": "TODO — founder-max", "notes": "" }
+  },
+
+  "fundDistribution": {
+    "reservesPct": 70,
+    "mainReservePct": null,
+    "backupReservePct": null,
+    "deploy": { "note": "TODO — 20–30% deploy, incl. Human Resources Development 10%, Marketing&Sales 0 (organic)" }
+  },
+
+  "objectivesSpace": {
+    "I_speed": { "ttc": null, "ttf": null, "ttw": null },
+    "II_termSheet": "founder-max",
+    "III_control": { "atIPO": "TODO", "afterIPO": "TODO" },
+    "IV_monopoly": { "pct": 90, "probabilityPessimistic": 0.90 },
+    "V_investorChampion": "refers all GP/LP, flies in, monthly help, lobbies DE/EU/US/CN/global",
+    "VI_structure": "investor chooses stille Beteiligung, leaves 100% votes (Miller/California pattern)",
+    "VI_timing": "deck sent months before round; investor rushes us"
+  },
+
+  "urgency": { "seatsTotal": null, "seatsTaken": null, "deadline": null, "whoIsIn": [] },
+
+  "investors": [
+    {
+      "id": "inv-001",
+      "name": "TODO",
+      "thesis": "TODO",
+      "portfolioFit": "TODO",
+      "theme": "default",
+      "visibleSections": ["thesis", "products", "team", "traction", "market", "ask", "objectivesSpace", "urgency"],
+      "sliders": { "check_i": null, "valuation_v": null, "equity": null },
+      "link": "token-TODO"
+    }
+  ],
+
+  "access": {
+    "tiers": {
+      "investor":    ["thesis", "products", "team", "traction", "market", "ask", "objectivesSpace", "urgency"],
+      "advisory":    ["thesis", "products", "team", "traction", "market", "roadmap"],
+      "chinaExpert": ["thesis.<one-block-only>"]
+    },
+    "hiddenFromInvestor": ["internalNumbers", "clientNamesPreNDA", "otherInvestorTerms"]
+  },
+
+  "analytics": {
+    "endpoint": "TODO",
+    "track": ["open", "dwell", "sectionViews", "sliderMoves", "scrollDrop", "lang", "device"]
+  }
+}
