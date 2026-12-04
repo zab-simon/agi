@@ -1,0 +1,85 @@
+{
+  "core": [
+    {
+      "name": "Simon Zab",
+      "role": "Founder & CEO",
+      "wins": [
+        "20y vision",
+        "50+ decision-maker conversations in 12 months (Bundestag, federal/state/city)",
+        "SPRIND roadshows Zurich + Amsterdam",
+        "KIT ecosystem"
+      ],
+      "link": "",
+      "photo": ""
+    },
+    {
+      "name": "Eduard Gaal (Grom)",
+      "role": "CTO",
+      "wins": [
+        "Lead architecture engineering of the sovereign core AGI: byte-native, non-transformer, 137M params, vocab 256",
+        "NiAH 100% at 64k, cold start, consumer GPU"
+      ],
+      "link": "",
+      "photo": ""
+    },
+    {
+      "name": "Boris Imenitov",
+      "role": "AI Architect",
+      "wins": [
+        "Toyota (Stuttgart), 12+ years",
+        "AI, solution architecture, rapid prototyping",
+        "HFT Stuttgart graduate",
+        "Multi-agent orchestration, self-supervised loops"
+      ],
+      "link": "",
+      "photo": ""
+    },
+    {
+      "name": "Chuan Miao",
+      "role": "ML / GPU Engineer",
+      "wins": [
+        "KIT PostDoc (Anthropomatics & Robotics)",
+        "M.Sc. Peking University",
+        "SAP — computational nuclear physics, HPC, GPU computing",
+        "Direct KIT infrastructure bridge"
+      ],
+      "link": "",
+      "photo": ""
+    },
+    {
+      "name": "Stanislav Neuberger",
+      "role": "Enterprise Partnerships",
+      "wins": [
+        "Preferred Supplier at Santander Bank — won procurement vs. Accenture",
+        "Active clients: Santander, ING, Finanzinformatik, Gothaer",
+        "Anthropic partnership in progress"
+      ],
+      "link": "",
+      "photo": ""
+    },
+    {
+      "name": "Leonid Krashevych",
+      "role": "Sales & BizDev · Leon GmbH",
+      "wins": [
+        "Built and ran an international business",
+        "Operated a compact logistics center",
+        "Worked intensively with Metro, Kaufland and Lidl",
+        "Deep sales & procurement expertise"
+      ],
+      "link": "",
+      "photo": ""
+    },
+    {
+      "name": "Boris Zavline",
+      "role": "Marketing · B2B Sales Executive · HyperScale",
+      "wins": [
+        "20+ years international sales/marketing in luxury & retail",
+        "Montblanc Regional Director CIS & CEE (8y): 14 distributors, 26 boutiques, 131 points of sale, 18 direct reports",
+        "Thomas Sabo International Director (ME/Europe/Turkey/Russia/CIS)",
+        "Wortmann (Tamaris, S.Oliver); CEO Around You International; CEO & Founder Luxusbuy; TU Dortmund"
+      ],
+      "link": "",
+      "photo": ""
+    }
+  ]
+}

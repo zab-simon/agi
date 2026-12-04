@@ -1,0 +1,92 @@
+# products
+
+- **products**:
+  - [1]
+    - **name**: Sovereign Core — AGI
+    - **oneLiner**: Own byte-level, non-transformer architecture; self-improving core (CTM anti-degradation); deployable inside any isolated perimeter.
+    - **status**: poc
+    - **metrics**:
+  - [2]
+    - **name**: Perimeter Defense
+    - **oneLiner**: Mythos-class / XM Cyber-class alternative — simulate & attack the perimeter, real-time log analysis, instant response. Built from scratch, isolated per perimeter.
+    - **status**: idea
+    - **metrics**:
+  - [3]
+    - **name**: Supply-Chain Foresight
+    - **oneLiner**: Palantir Foundry-class tool for supply chains — predict and prevent chain breaks, keep German factories running.
+    - **status**: idea
+    - **metrics**:
+  - [4]
+    - **name**: Second Brain
+    - **oneLiner**: Backup "pocket" brain for a whole company — ERP rethought from the ground up, institutional memory + reasoning on tap.
+    - **status**: idea
+    - **metrics**:
+  - [5]
+    - **name**: Embodied Core
+    - **oneLiner**: Brains for robots, autopilot for cars — potential line (~5y horizon), first MVP far sooner.
+    - **status**: idea
+    - **metrics**:
+  - [6]
+    - **name**: Physical robotics
+    - **oneLiner**: TODO
+    - **status**: idea
+    - **metrics**:
+  - [7]
+    - **name**: Architecture engineering models
+    - **oneLiner**: TODO
+    - **status**: idea
+    - **metrics**:
+  - [8]
+    - **name**: Build brains
+    - **oneLiner**: TODO
+    - **status**: idea
+    - **metrics**:
+  - [9]
+    - **name**: Social intel
+    - **oneLiner**: TODO
+    - **status**: idea
+    - **metrics**:
+- **thesis**:
+  - **spine**:
+    - agiFirst
+    - asiFirst
+    - rsi
+    - swarmIntelligence
+  - **agiFirst**:
+    - **claim**: AGI 1st
+    - **why**: From static models to self-improving sovereign AI systems — own byte-level, non-transformer core (AGI), deployable inside any isolated perimeter.
+    - **proof**:
+      - NiAH 100% at 64k context, cold start, consumer GPU
+      - 64B tokens -> 64k context curriculum scaling
+    - **numbers**:
+      - **params**: 137M
+      - **vocab**: 256
+      - **context**: 64k
+      - **trainingCostReduction**: 5-20x
+  - **asiFirst**:
+    - **claim**: ASI 1st
+    - **why**: CTM self-learning orchestration + multi-agent correction removes the need for full retraining — compounding capability over static-model competitors.
+    - **proof**:
+    - **numbers**:
+  - **rsi**:
+    - **claim**: RSI Cores
+    - **why**: Self-supervised feedback loops + modular replaceable core layers let the system improve itself without human-in-the-loop retraining cycles.
+    - **proof**:
+    - **numbers**:
+      - **inferenceCostReduction**: 2-10x
+  - **swarmIntelligence**:
+    - **claim**: Self Org Swarm Intelligence with Self-Replication
+    - **why**: Embodied Core line (robots, autonomous cars, autonomous organizations) — potential line, first MVP far sooner than the 5y horizon.
+    - **proof**:
+    - **numbers**:
+  - **edgeVsIncumbents**:
+    - **vs**:
+      - Anthropic
+      - OpenAI
+      - Google DeepMind
+      - xAI
+      - DeepSeek
+      - Mistral
+      - Aleph Alpha
+    - **factor**: 10-100x valuation multiplier from owning the core
+    - **note**: Architecture-first, not brute-force scaling; 100% EU sovereignty; AGI NiAH passed at 64k context

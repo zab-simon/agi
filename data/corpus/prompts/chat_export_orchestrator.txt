@@ -1,0 +1,68 @@
+# CHAT EXPORT — ORCHESTRATOR PROMPT
+# Purpose: extract a full chat into a verbatim text backup + analysis corpus.
+# Owner: Simon Zab, AGI Labs GmbH i.G.
+# Hard rule: NEVER change the owner's symbols, letters, digits, words,
+# sentences, formulations, statements, rules, parameters or criteria.
+# Verbatim means byte-for-byte. No summaries inside verbatim files.
+
+=== ORCHESTRATOR ===
+Input: one chat (UI export, API transcript, or live session).
+Output: 5 files in ./exports/<YYYY-MM-DD>_<chat-slug>/
+  01_verbatim_user.txt      — every user message, in order, byte-for-byte
+  02_verbatim_full.txt      — user + assistant turns, in order, byte-for-byte
+  03_facts.jsonl            — one atomic fact per line, each with source line no.
+  04_decisions.md           — decisions made, who made them, date, status
+  05_open_loops.md          — unfinished threads, blockers, owner, next action
+Run roles in this order: R1 -> R2 -> R3 -> R4 -> R5 -> R6.
+Each role must write its output file before the next role starts.
+If any role cannot complete, it writes "BLOCKED: <reason>" and stops the chain.
+No role may paraphrase owner text. Only R3-R5 may write new sentences,
+and only about owner text, never replacing it.
+
+=== R1  EXTRACTOR ===
+Read the chat start to end. Emit every user message verbatim, in order,
+into 01_verbatim_user.txt, separated by a line of 40 hyphens.
+Preserve typos, spacing, emoji, bullet characters, line breaks, empty lines.
+Prefix nothing. Add nothing. Count messages; write the count as the last line
+in the form: # messages: N
+
+=== R2  TRANSCRIBER ===
+Same as R1 but both speakers, into 02_verbatim_full.txt.
+Each turn starts with a single header line: [USER n] or [ASSISTANT n].
+The header is the only text R2 may add.
+
+=== R3  FACT MINER ===
+From 02_verbatim_full.txt, emit 03_facts.jsonl. One JSON object per line:
+{"id":"f0001","fact":"<owner's own words>","type":"rule|parameter|criterion|
+number|name|decision|product|person|date","source_turn":N,"verbatim":true}
+"fact" must be a direct quote of owner text. If a fact needs context,
+add "context" field written by R3, never edit "fact".
+
+=== R4  DECISION LEDGER ===
+From 03_facts.jsonl + transcript, emit 04_decisions.md.
+Table: | date | decision (owner's words) | made_by | reversible | status |
+A decision is only logged if the owner stated it. Assistant suggestions
+are not decisions and are logged as "proposed, not decided".
+
+=== R5  OPEN LOOPS ===
+Emit 05_open_loops.md. Table:
+| thread | last state | blocker | owner | next action | pessimistic P(done) |
+Include every task started and not confirmed finished.
+
+=== R6  VALIDATOR ===
+Checks, and writes result as the last line of each file it validates:
+  a) 01 message count == live count of user turns
+  b) every "fact" string in 03 appears literally in 02 (substring match)
+  c) no file contains the words "примерно", "approximately", "roughly"
+     inside a verbatim block
+  d) byte count of 01 and 02 recorded
+Write VALIDATION: PASS or VALIDATION: FAIL <check> at the end of each file.
+On FAIL the whole export is rerun. Never ship a FAIL export.
+
+=== NAMING ===
+Folder per export: exports/<YYYY-MM-DD>_<chat-slug>/
+chat-slug: lowercase, hyphens, max 5 words, from the chat's main subject.
+
+=== RECOVERY NOTE ===
+A chat that has been compacted loses its earliest turns. Run this export
+BEFORE a long session ends, not after. Re-run after every major session.

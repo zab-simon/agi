@@ -1,0 +1,70 @@
+# advisory
+
+- **advisory**:
+  - [1]
+    - **name**: Victor Ammer
+    - **role**: Advisory Board
+    - **wins**:
+      - Took part in a ~$2B private sale; served at C-level of a multi-billion corporation
+      - Managed a ~$150m fund
+      - Built a blockchain payment system regulated in 20 countries — FCA (UK), BaFin (Germany), FINMA (Switzerland), SEC (USA)
+      - Compliance officer/legal expert — St. Gallen, law in Frankfurt
+      - Network at the level of Christine Lagarde — a few hundred people at that level
+      - Founder of the F20 Foundation (~2010)
+      - Based in the USA; part-time Switzerland; previously Dubai
+    - **link**: 
+    - **photo**: 
+  - [2]
+    - **name**: Andre Zayarni
+    - **role**: Advisory Board
+    - **wins**:
+      - Co-founder of Qdrant — ~8% of the global vector-search market (2026)
+      - Introduced personally by the CTO of Microsoft
+      - External advisor — not part of the core team
+    - **link**: 
+    - **photo**: 
+  - [3]
+    - **name**: Pavel Blinchik
+    - **role**: Advisory Board
+    - **wins**:
+      - Ex-Fidelity portfolio manager — managed $2B
+      - Ex-Harvard. Houston, TX (prev. Boston & New York)
+    - **link**: 
+    - **photo**: 
+  - [4]
+    - **name**: Ben Zagoruiko
+    - **role**: Advisory Board
+    - **wins**:
+      - UBS
+    - **link**: 
+    - **photo**: 
+  - [5]
+    - **name**: Olga Khylkouskaya
+    - **role**: Advisory Board
+    - **wins**:
+      - Tech Lead at Google (San Francisco)
+    - **link**: 
+    - **photo**: 
+  - [6]
+    - **name**: Denis Kalinin
+    - **role**: Advisory Board
+    - **wins**:
+      - SAB — HSBC group
+      - Ex-SberTech
+    - **link**: 
+    - **photo**: 
+  - [7]
+    - **name**: Dmitry Yankovski
+    - **role**: Advisory Board
+    - **wins**:
+      - IT lead at MTS Bank
+      - Cybersecurity — deep expertise
+    - **link**: 
+    - **photo**: 
+  - [8]
+    - **name**: Patric
+    - **role**: Advisory Board
+    - **wins**:
+      - Google DeepMind / Gemini (Berlin)
+    - **link**: 
+    - **photo**: 
