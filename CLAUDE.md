@@ -10,19 +10,18 @@ Owner: Simon Zab (Semen Zabelyshenskiy), Founder & CEO, AGI Labs GmbH i.G.
 Nothing the owner wrote may be reworded, shortened, corrected, "improved",
 translated or re-punctuated. Typos stay. Spacing stays. Bullets stay.
 This applies to the deck, the schema, the data files and every answer.
+The rule protects the OWNER'S text. It does not protect Claude's own output:
+anything Claude wrote is correctable and deletable at any time, without asking.
 
 ## index.html
 `index.html` is the owner's real investor deck
-(`deck_canvas_lean_light_2026_final.html`), one year of work.
-Decision: "с этим будем работать."
-NEVER replace it with a rebuilt or generated deck.
-Interactivity, animation and calculators are layered ON TOP of this exact file.
+(`deck_canvas_lean_light_2026_final.html`).
+The owner wrote: "с этим будем работать."
+Everything beyond that sentence is Claude's inference — see claude_notes.md (c0002).
 
-## Corporate identity — canonical, called ideal by the owner
-bg      #f5f4f0
-accent  #E84B14
-text    #0a0a0a
-font    'Courier New', monospace
+## Corporate identity
+Read from the owner's own deck file by Claude, NOT stated by the owner.
+Unconfirmed — see `data/corpus/claude_notes.md` (c0001). Confirm before relying on it.
 
 ## Deck rules
 - No slides. One scrollable page with jump navigation up and down.
@@ -32,11 +31,20 @@ font    'Courier New', monospace
 - Colours must build trust and calm. Never fear. Fear kills the sale.
 - Never position him as asking for money. Value and peer-touch only.
 
-## Data
-Source of truth for facts, rules, parameters and criteria:
-`Deck/data/corpus/facts.jsonl` (+ `facts.md` to read).
-Read it BEFORE starting work. Do not re-derive it from chat.
-Verbatim owner statements: `Deck/data/raw/`.
+## Data — two separate files, never mixed
+`data/corpus/facts.jsonl` / `facts.md`
+  ONLY the owner's own text, in whole uncut blocks, byte-for-byte.
+  Zero Claude words. Protected by the verbatim rule above.
+  Never add a line here that the owner did not write.
+  Never cut, shorten or quote a fragment of a block — a cut changes the meaning.
+
+`data/corpus/claude_notes.jsonl` / `claude_notes.md`
+  Claude's own readings, inferences and extractions. NOT facts.
+  Each one marked UNCONFIRMED until the owner confirms it.
+  NOT protected by the verbatim rule — correct or delete freely.
+
+Raw source: `data/raw/`.
+Read facts.md BEFORE starting work. Do not re-derive it from chat.
 
 ## Git
 Commits must never show Claude or Anthropic as author.
