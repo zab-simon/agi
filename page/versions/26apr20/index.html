@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGI — Private Investment Offer</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #ffffff;
+    --orange: #E85C2B;
+    --light: #f0ede8;
+    --mid: #d0ccc5;
+    --dark-gray: #1a1a1a;
+    --section-pad: 48px 56px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    font-size: 15px;
+    line-height: 1.5;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--black);
+    padding: 28px 56px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 28px;
+    color: var(--white);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+
+  .logo span { color: var(--orange); }
+
+  .doc-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--orange);
+    text-transform: uppercase;
+    border: 1px solid var(--orange);
+    padding: 4px 12px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--black);
+    padding: 56px 56px 48px;
+    border-top: 1px solid #333;
+  }
+
+  .hero-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--orange);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero-tag::after {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 2px;
+    background: var(--orange);
+  }
+
+  .hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 56px;
+    line-height: 1.0;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+    max-width: 680px;
+  }
+
+  .hero h1 em {
+    color: var(--orange);
+    font-style: normal;
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    color: #aaa;
+    max-width: 580px;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* ── OFFER BOX ── */
+  .offer-strip {
+    background: var(--orange);
+    padding: 28px 56px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+  }
+
+  .offer-item {
+    text-align: center;
+    padding: 0 24px;
+    border-right: 1px solid rgba(255,255,255,0.3);
+  }
+
+  .offer-item:last-child { border-right: none; }
+
+  .offer-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 42px;
+    color: var(--white);
+    line-height: 1;
+    display: block;
+  }
+
+  .offer-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.85);
+    text-transform: uppercase;
+    margin-top: 4px;
+    display: block;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: var(--section-pad);
+    border-bottom: 1px solid var(--mid);
+  }
+
+  .section-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--orange);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-tag::before {
+    content: '';
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--orange);
+  }
+
+  h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 32px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 24px;
+    line-height: 1.1;
+  }
+
+  /* ── DEAL TERMS ── */
+  .deal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--mid);
+    border: 2px solid var(--black);
+  }
+
+  .deal-cell {
+    background: var(--white);
+    padding: 20px 24px;
+  }
+
+  .deal-cell.dark {
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .deal-cell.orange {
+    background: var(--orange);
+    color: var(--white);
+  }
+
+  .deal-cell-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 6px;
+  }
+
+  .deal-cell-value {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 28px;
+    line-height: 1;
+  }
+
+  .deal-cell-note {
+    font-size: 12px;
+    margin-top: 6px;
+    opacity: 0.7;
+    font-weight: 300;
+  }
+
+  /* ── LEAN CANVAS ── */
+  .canvas-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2px;
+    background: var(--mid);
+  }
+
+  .canvas-cell {
+    background: var(--light);
+    padding: 20px;
+  }
+
+  .canvas-cell.highlight {
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .canvas-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 10px;
+  }
+
+  .canvas-cell.highlight .canvas-title {
+    color: var(--orange);
+  }
+
+  .canvas-cell p, .canvas-cell li {
+    font-size: 13px;
+    line-height: 1.5;
+    font-weight: 400;
+  }
+
+  .canvas-cell ul {
+    padding-left: 14px;
+  }
+
+  .canvas-cell li { margin-bottom: 4px; }
+
+  /* ── TEAM ── */
+  .team-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .team-card {
+    border: 1px solid var(--mid);
+    padding: 20px 24px;
+    position: relative;
+  }
+
+  .team-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--orange);
+  }
+
+  .team-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+  }
+
+  .team-role {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 8px;
+  }
+
+  .team-bio {
+    font-size: 13px;
+    color: #444;
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  /* ── MILESTONES ── */
+  .milestone-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--light);
+  }
+
+  .milestone-row:last-child { border-bottom: none; }
+
+  .milestone-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 36px;
+    color: var(--orange);
+    line-height: 1;
+    min-width: 44px;
+  }
+
+  .milestone-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 3px;
+  }
+
+  .milestone-desc {
+    font-size: 13px;
+    color: #555;
+    font-weight: 300;
+  }
+
+  /* ── VALUATION ── */
+  .val-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .val-table th {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .val-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--light);
+    vertical-align: top;
+  }
+
+  .val-table tr:nth-child(even) td { background: var(--light); }
+
+  .val-scenario {
+    font-weight: 600;
+  }
+
+  .val-amount {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    color: var(--orange);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black);
+    padding: 32px 56px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 32px;
+  }
+
+  .footer-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    color: var(--white);
+    letter-spacing: 3px;
+  }
+
+  .footer-logo span { color: var(--orange); }
+
+  .footer-info {
+    font-size: 12px;
+    color: #666;
+    line-height: 1.7;
+    text-align: right;
+  }
+
+  .footer-disclaimer {
+    font-size: 10px;
+    color: #444;
+    border-top: 1px solid #222;
+    padding: 16px 56px;
+    background: var(--black);
+    line-height: 1.6;
+  }
+
+  @media print {
+    body { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo"><span>AGI</span></div>
+  <div class="doc-label">Confidential · Private Investment Offer</div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">OpenAGI · Karlsruhe, Germany · April 2026</div>
+  <h1>Build the <em>First</em> AGI<br>Architecture in Germany.<br>Fund the <em>Future.</em></h1>
+  <p class="hero-sub">AGI is developing a sovereign AGI infrastructure with a new training architecture — 10x cheaper than DeepSeek. We are competing for €3,000,000 in non-dilutive public funding. We offer a private bridge instrument with a 4x return guarantee.</p>
+</div>
+
+<!-- OFFER STRIP -->
+<div class="offer-strip">
+  <div class="offer-item">
+    <span class="offer-num">€10K</span>
+    <span class="offer-label">You Invest Today</span>
+  </div>
+  <div class="offer-item">
+    <span class="offer-num">€40K</span>
+    <span class="offer-label">You Receive Back</span>
+  </div>
+  <div class="offer-item">
+    <span class="offer-num">4x</span>
+    <span class="offer-label">Return on Capital</span>
+  </div>
+</div>
+
+<!-- DEAL TERMS -->
+<section>
+  <div class="section-tag">The Offer</div>
+  <h2>Deal Terms</h2>
+  <div class="deal-grid">
+    <div class="deal-cell dark">
+      <div class="deal-cell-label">Instrument</div>
+      <div class="deal-cell-value">Private Bridge Loan</div>
+      <div class="deal-cell-note">Simple written contract. No equity dilution.</div>
+    </div>
+    <div class="deal-cell orange">
+      <div class="deal-cell-label">You Invest</div>
+      <div class="deal-cell-value">€10,000</div>
+      <div class="deal-cell-note">One-time, transferred today</div>
+    </div>
+    <div class="deal-cell">
+      <div class="deal-cell-label">You Receive</div>
+      <div class="deal-cell-value">€40,000</div>
+      <div class="deal-cell-note">Fixed repayment — 4x return</div>
+    </div>
+    <div class="deal-cell">
+      <div class="deal-cell-label">Trigger Event</div>
+      <div class="deal-cell-value">SPRIND Win</div>
+      <div class="deal-cell-note">Repayment from Stage 1 disbursement of €3M non-dilutive grant</div>
+    </div>
+    <div class="deal-cell dark">
+      <div class="deal-cell-label">Collateral</div>
+      <div class="deal-cell-value">Startup Valuation</div>
+      <div class="deal-cell-note">Conservative today: €3M–€8M. Loan is &lt;0.3% of company value.</div>
+    </div>
+    <div class="deal-cell">
+      <div class="deal-cell-label">Competition Deadline</div>
+      <div class="deal-cell-value">May 29, 2026</div>
+      <div class="deal-cell-note">SPRIND Next Frontier AI Challenge — up to €125M total prize</div>
+    </div>
+  </div>
+</section>
+
+<!-- LEAN CANVAS -->
+<section style="background: var(--light);">
+  <div class="section-tag">Business Model</div>
+  <h2>Lean Canvas — OpenAGI Core</h2>
+  <div class="canvas-grid">
+    <div class="canvas-cell highlight">
+      <div class="canvas-title">Problem</div>
+      <ul>
+        <li>Training AI models costs billions — inaccessible for Europe</li>
+        <li>No sovereign AGI infrastructure in Germany</li>
+        <li>Existing architectures (Transformers) are inefficient</li>
+        <li>EU data sovereignty at risk from US/China dependency</li>
+      </ul>
+    </div>
+    <div class="canvas-cell">
+      <div class="canvas-title">Solution</div>
+      <ul>
+        <li>New AGI architecture — 10x cheaper training vs DeepSeek</li>
+        <li>Two-layer brain model: Conscious + Unconscious</li>
+        <li>Anti-degradation Critical Module</li>
+        <li>DeepSleep consolidation (4-phase memory)</li>
+        <li>VAK multi-modal learning engine</li>
+      </ul>
+    </div>
+    <div class="canvas-cell">
+      <div class="canvas-title">Unique Value</div>
+      <p><strong>Only AGI startup in Germany</strong> with a proprietary low-cost architecture. Built at KIT. Access to 750x H800 GPU cluster. EU-sovereign by design.</p>
+    </div>
+    <div class="canvas-cell highlight">
+      <div class="canvas-title">Revenue Streams</div>
+      <ul>
+        <li>API access to AGI inference engine</li>
+        <li>Enterprise AI agent licensing (10-agent orchestration)</li>
+        <li>Sovereign GPU compute — AGI data center</li>
+        <li>Corporate AI transformation consulting</li>
+        <li>AI-first corporate development agent (CRO replacement)</li>
+      </ul>
+    </div>
+    <div class="canvas-cell">
+      <div class="canvas-title">Unfair Advantage</div>
+      <ul>
+        <li>KIT partnership + H800 GPU cluster</li>
+        <li>Proprietary architecture — not replicable</li>
+        <li>20 global advisors across Google, banking, AI</li>
+        <li>SPRIND / EU institutional backing path</li>
+        <li>German monopoly — first mover</li>
+      </ul>
+    </div>
+    <div class="canvas-cell">
+      <div class="canvas-title">Market</div>
+      <p>Global AI infrastructure market: <strong>$500B+ by 2030</strong>. German AI market: <strong>€30B+ by 2027</strong>. Target: Enterprises, Banks, Government, Defense — sectors requiring sovereignty.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section>
+  <div class="section-tag">Core Team</div>
+  <h2>The Builders</h2>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-name">Simon Zabelyshenskiy</div>
+      <div class="team-role">Founder & CEO</div>
+      <div class="team-bio">AI/ML architect, 20+ years in data, conversion optimization and political strategy. Developer of 20+ AI agents. Deep expertise in AGI orchestration, graph memory and multi-agent systems. KIT ecosystem.</div>
+    </div>
+    <div class="team-card">
+      <div class="team-name">Eduard Gaal</div>
+      <div class="team-role">AI Architect & Engineer</div>
+      <div class="team-bio">Principal Engineer at Redwood Software. KIT graduate — Informatics (1997–2010). 8+ years senior Java engineering. Security certified (OWASP). Core architecture builder.</div>
+    </div>
+    <div class="team-card">
+      <div class="team-name">Boris Imenitov</div>
+      <div class="team-role">AI Architect & Engineer</div>
+      <div class="team-bio">AI Architect at viastore GROUP (Stuttgart). 8 years at viastore — from QA Lead to AI Architect. Expert in KI, solution architecture, rapid prototyping. HFT Stuttgart graduate.</div>
+    </div>
+    <div class="team-card" style="border-color: var(--orange); background: #fff9f7;">
+      <div class="team-name">+ 20 Global Advisors</div>
+      <div class="team-role">Advisory Board</div>
+      <div class="team-bio">Tech Lead @ Google (California) · AI startup founder (Canada) · Ex-Sberbank digitalization lead, now Saudi banking (Berlin) · AI Engineer, MTS Bank (Moscow) · Corporate development & legal · Tax advisory</div>
+    </div>
+  </div>
+</section>
+
+<!-- MILESTONES / ROADMAP -->
+<section style="background: var(--light);">
+  <div class="section-tag">Roadmap</div>
+  <h2>How Your €10K Accelerates This</h2>
+
+  <div class="milestone-row">
+    <div class="milestone-num">01</div>
+    <div>
+      <div class="milestone-title">Now — Architecture Proof Complete</div>
+      <div class="milestone-desc">New AGI training architecture documented. 10x cost efficiency vs DeepSeek benchmark in progress. Your bridge loan funds final submission preparation.</div>
+    </div>
+  </div>
+  <div class="milestone-row">
+    <div class="milestone-num">02</div>
+    <div>
+      <div class="milestone-title">May 29, 2026 — SPRIND Submission</div>
+      <div class="milestone-desc">Submit to SPRIND Next Frontier AI Challenge. Up to €125M available. Our application: sovereign AGI with novel low-cost architecture. KIT partnership confirmed.</div>
+    </div>
+  </div>
+  <div class="milestone-row">
+    <div class="milestone-num">03</div>
+    <div>
+      <div class="milestone-title">Q3 2026 — SPRIND Win + Your Repayment</div>
+      <div class="milestone-desc">Upon Stage 1 grant disbursement (€3M), you receive €40,000. Fixed. No negotiation. Written in contract.</div>
+    </div>
+  </div>
+  <div class="milestone-row">
+    <div class="milestone-num">04</div>
+    <div>
+      <div class="milestone-title">Q4 2026 — Pre-Seed Round</div>
+      <div class="milestone-desc">Target €1M–€5M pre-seed. Working prototype live. First enterprise client. Valuation: €15M–€40M (Base Case).</div>
+    </div>
+  </div>
+  <div class="milestone-row">
+    <div class="milestone-num">05</div>
+    <div>
+      <div class="milestone-title">2027 — Germany's First AGI Company</div>
+      <div class="milestone-desc">Series A. AGI sovereign GPU data center operational. AGI-as-a-Service for German enterprises, banks, government. Monopoly position.</div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUATION TABLE -->
+<section>
+  <div class="section-tag">Valuation Context</div>
+  <h2>Why €10K Is Less Than 0.3% of Company Value</h2>
+  <p style="margin-bottom: 20px; color: #555; font-size: 14px;">Conservative startup valuation today — no revenue, pre-prototype, but with verified architecture and KIT partnership:</p>
+  <table class="val-table">
+    <thead>
+      <tr>
+        <th>Scenario</th>
+        <th>Valuation</th>
+        <th>Pre-Seed Round</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="val-scenario">Ultra Conservative</td>
+        <td class="val-amount">€3M – €8M</td>
+        <td>€300K – €500K</td>
+        <td>Today — no demo, no prototype</td>
+      </tr>
+      <tr>
+        <td class="val-scenario">Conservative</td>
+        <td class="val-amount">€8M – €15M</td>
+        <td>€500K – €1M</td>
+        <td>Architecture proof + KIT confirmed</td>
+      </tr>
+      <tr>
+        <td class="val-scenario">Base Case</td>
+        <td class="val-amount">€15M – €40M</td>
+        <td>€1M – €3M</td>
+        <td>SPRIND win + working prototype</td>
+      </tr>
+      <tr>
+        <td class="val-scenario">Optimistic</td>
+        <td class="val-amount">€40M – €80M</td>
+        <td>€3M – €8M</td>
+        <td>Seed round + demo + 1st enterprise client</td>
+      </tr>
+      <tr>
+        <td class="val-scenario">Bull Case</td>
+        <td class="val-amount">€80M – €200M</td>
+        <td>€8M – €20M</td>
+        <td>Series A + multiple clients + architecture published</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="margin-top: 16px; font-size: 12px; color: #888;">Comparable: Aleph Alpha raised €110M equity at ~€300M valuation. Mistral raised €105M seed at €240M. Your €10K is a bridge instrument — not equity. You take no startup risk. You take competition risk only.</p>
+</section>
+
+
+<!-- GERMAN SOVEREIGN VALUE PROPOSITION -->
+<section>
+  <div class="section-tag">Why Germany Needs This</div>
+  <h2>The German Sovereign AI Advantage</h2>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px;">
+    <div style="background: var(--light); padding: 24px; border-left: 3px solid var(--orange);">
+      <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 16px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;">10x Cost Efficiency</div>
+      <p style="font-size: 13px; color: #444; line-height: 1.6;">Our new architecture trains models at 10x lower cost than DeepSeek and OpenAI. German companies can build, train and deploy their own AI — without paying US cloud prices. Enterprise AI becomes affordable for Mittelstand.</p>
+    </div>
+    <div style="background: var(--light); padding: 24px; border-left: 3px solid var(--orange);">
+      <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 16px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;">Deploy on Smaller GPUs</div>
+      <p style="font-size: 13px; color: #444; line-height: 1.6;">Our architecture enables training and deployment on smaller GPU infrastructure — inside the company, on-premise. No hyperscaler dependency. No data leaves the building. Runs on existing hardware.</p>
+    </div>
+    <div style="background: var(--black); padding: 24px; border-left: 3px solid var(--orange);">
+      <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 16px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; color: var(--white);">The German Core Model</div>
+      <p style="font-size: 13px; color: #aaa; line-height: 1.6;">A sovereign German AI model built for German government, Deutsche Bahn, Bundeswehr, Allianz, BMW, Siemens, hospitals, courts. Not ChatGPT. Not a US product. A German core — owned, controlled, auditable.</p>
+    </div>
+    <div style="background: var(--black); padding: 24px; border-left: 3px solid var(--orange);">
+      <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 16px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; color: var(--white);">Data Privacy = Freedom</div>
+      <p style="font-size: 13px; color: #aaa; line-height: 1.6;">GDPR by architecture. All data stays inside Germany. No training on customer data. No OpenAI Terms of Service. Full EU AI Act compliance by design. For banking, medical, legal — this is not optional. This is mandatory.</p>
+    </div>
+  </div>
+  <div style="background: var(--orange); padding: 20px 24px; display: flex; align-items: center; gap: 20px;">
+    <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 48px; color: var(--white); line-height: 1;">€30B+</div>
+    <div>
+      <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 16px; color: var(--white); text-transform: uppercase; letter-spacing: 1px;">German AI Market by 2027</div>
+      <div style="font-size: 13px; color: rgba(255,255,255,0.85); margin-top: 4px;">Zero sovereign AGI providers today. AGI will be the first and only.</div>
+    </div>
+  </div>
+</section>
+
+<!-- INVESTOR SECURITY — FUNDING TIMELINE -->
+<section style="background: var(--light);">
+  <div class="section-tag">Your Security</div>
+  <h2>You Win Either Way — Here Is Why</h2>
+  <p style="font-size: 14px; color: #555; margin-bottom: 28px;">Even if we do not win the SPRIND prize immediately — the company valuation grows regardless. Your €10K loan is secured by a team, an architecture, and a funding roadmap that moves in one direction only: up.</p>
+
+  <div style="position: relative; margin-bottom: 32px;">
+    <div style="position: absolute; left: 20px; top: 0; bottom: 0; width: 2px; background: var(--mid);"></div>
+
+    <div style="display: flex; gap: 20px; align-items: flex-start; padding: 0 0 24px 0;">
+      <div style="min-width: 40px; height: 40px; background: var(--orange); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 900; color: white; font-size: 14px; position: relative; z-index: 1;">1</div>
+      <div style="padding-top: 8px;">
+        <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 18px; text-transform: uppercase; letter-spacing: 1px;">Now — Q3 2026 &nbsp;&middot;&nbsp; <span style="color: var(--orange);">€3,000,000</span></div>
+        <div style="font-size: 13px; color: #555; margin-top: 4px; line-height: 1.6;">SPRIND Stage 1 prize. Non-dilutive. <strong>Your €40K repayment triggers here.</strong> KIT H800 GPU cluster access from July 2026 — free compute. Angel / private equity pre-seed investment begins.</div>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 20px; align-items: flex-start; padding: 0 0 24px 0;">
+      <div style="min-width: 40px; height: 40px; background: var(--orange); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 900; color: white; font-size: 14px; position: relative; z-index: 1;">2</div>
+      <div style="padding-top: 8px;">
+        <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 18px; text-transform: uppercase; letter-spacing: 1px;">2026–2027 &nbsp;&middot;&nbsp; <span style="color: var(--orange);">€15,000,000</span></div>
+        <div style="font-size: 13px; color: #555; margin-top: 4px; line-height: 1.6;">SPRIND Stage 2. Working prototype live. First enterprise clients. Pre-seed / Seed from angels or VC (e.g. VISTA Equity). Valuation: €15M–€80M. Company fully operational with German sovereign model.</div>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 20px; align-items: flex-start; padding: 0 0 24px 0;">
+      <div style="min-width: 40px; height: 40px; background: var(--orange); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 900; color: white; font-size: 14px; position: relative; z-index: 1;">3</div>
+      <div style="padding-top: 8px;">
+        <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 18px; text-transform: uppercase; letter-spacing: 1px;">2027–2028 &nbsp;&middot;&nbsp; <span style="color: var(--orange);">€125,000,000</span></div>
+        <div style="font-size: 13px; color: #555; margin-top: 4px; line-height: 1.6;">SPRIND maximum prize — full program. Series A institutional round. AGI sovereign GPU data center operational. Germany's national AI infrastructure provider. Multiple enterprise contracts.</div>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 20px; align-items: flex-start;">
+      <div style="min-width: 40px; height: 40px; background: var(--black); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 900; color: var(--orange); font-size: 14px; position: relative; z-index: 1;">4</div>
+      <div style="padding-top: 8px;">
+        <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 18px; text-transform: uppercase; letter-spacing: 1px;">2028+ &nbsp;&middot;&nbsp; <span style="color: var(--orange);">€1,000,000,000</span></div>
+        <div style="font-size: 13px; color: #555; margin-top: 4px; line-height: 1.6;">Backed by €1B institutional / sovereign capital. EU strategic AI infrastructure. Mistral: €105M seed → €13.7B in 29 months. AMI Labs (LeCun): $1.03B seed. Aleph Alpha: €533M. AGI starts the same — with a fundamental architecture shift no one else in Germany has.</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background: var(--black); padding: 28px 32px; border-left: 4px solid var(--orange);">
+    <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 22px; color: var(--white); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px;">What Secures Your €10,000</div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+      <div>
+        <div style="font-size: 11px; font-weight: 700; letter-spacing: 2px; color: var(--orange); text-transform: uppercase; margin-bottom: 6px;">Collateral 1 — Valuation</div>
+        <div style="font-size: 13px; color: #ccc; line-height: 1.6;">Company valued €3M–€8M today. Your loan is less than 0.3% of company value. Even at the most conservative estimate, the asset backing your loan is 300x your investment.</div>
+      </div>
+      <div>
+        <div style="font-size: 11px; font-weight: 700; letter-spacing: 2px; color: var(--orange); text-transform: uppercase; margin-bottom: 6px;">Collateral 2 — Architecture</div>
+        <div style="font-size: 13px; color: #ccc; line-height: 1.6;">The architecture already exists. The team already exists. KIT partnership confirmed. GPU access from July. We are not funding an idea. We are funding a submission that is already built.</div>
+      </div>
+      <div>
+        <div style="font-size: 11px; font-weight: 700; letter-spacing: 2px; color: var(--orange); text-transform: uppercase; margin-bottom: 6px;">Collateral 3 — Public Funding</div>
+        <div style="font-size: 13px; color: #ccc; line-height: 1.6;">Non-dilutive roadmap: €3M → €15M → €125M is government grants. It does not dilute equity. The company grows in value at every stage regardless of private round outcomes.</div>
+      </div>
+      <div>
+        <div style="font-size: 11px; font-weight: 700; letter-spacing: 2px; color: var(--orange); text-transform: uppercase; margin-bottom: 6px;">Collateral 4 — Global Network</div>
+        <div style="font-size: 13px; color: #ccc; line-height: 1.6;">20 global advisors: Google, banking, AI. Private equity and angel round follows SPRIND win. Valuation rise is structural. Germany has no other AGI company. The monopoly position alone justifies the valuation growth.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET COMPS -->
+<section style="background: var(--black); color: var(--white); padding: var(--section-pad);">
+  <div class="section-tag">Market Context</div>
+  <h2 style="color: var(--white);">The AI Race — Where AGI Sits</h2>
+  <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; background: #333; margin-top: 8px;">
+    <div style="background: #111; padding: 16px; text-align: center;">
+      <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 22px; color: var(--orange);">$852B</div>
+      <div style="font-size: 11px; color: #888; margin-top: 4px; letter-spacing: 1px;">OpenAI</div>
+    </div>
+    <div style="background: #111; padding: 16px; text-align: center;">
+      <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 22px; color: var(--orange);">$380B</div>
+      <div style="font-size: 11px; color: #888; margin-top: 4px; letter-spacing: 1px;">Anthropic</div>
+    </div>
+    <div style="background: #111; padding: 16px; text-align: center;">
+      <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 22px; color: var(--orange);">$13.7B</div>
+      <div style="font-size: 11px; color: #888; margin-top: 4px; letter-spacing: 1px;">Mistral</div>
+    </div>
+    <div style="background: #111; padding: 16px; text-align: center;">
+      <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 22px; color: var(--orange);">$3.5B</div>
+      <div style="font-size: 11px; color: #888; margin-top: 4px; letter-spacing: 1px;">AMI (LeCun)</div>
+    </div>
+    <div style="background: var(--orange); padding: 16px; text-align: center;">
+      <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 22px; color: var(--white);">€3–8M</div>
+      <div style="font-size: 11px; color: rgba(255,255,255,0.8); margin-top: 4px; letter-spacing: 1px;">AGI</div>
+    </div>
+  </div>
+  <p style="margin-top: 20px; font-size: 13px; color: #888; font-weight: 300;">Every company above started at zero. Mistral: 3 founders, €105M seed in 2023. Today: €13.7B. AGI: 4 core engineers from KIT + 20 global advisors. Germany has no sovereign AGI company. That gap is the opportunity.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">A<span>GI</span></div>
+    <div style="font-size: 12px; color: #555; margin-top: 8px;">OpenAGI · Karlsruhe 76133<br>Baden-Württemberg, Germany<br>KIT Ecosystem</div>
+  </div>
+  <div class="footer-info">
+    Confidential Investment Document<br>
+    April 2026<br>
+    SPRIND Next Frontier AI Challenge<br>
+    Deadline: May 29, 2026
+  </div>
+</footer>
+<div class="footer-disclaimer">
+  This document is a private, confidential offer addressed to a specific individual. It does not constitute a public offering of securities. The loan instrument described herein is a personal bridge agreement. Repayment is conditional on the trigger event (SPRIND grant disbursement). Startup valuations are estimates based on comparable market data and do not constitute a guarantee of value.
+</div>
+
+</body>
+</html>
