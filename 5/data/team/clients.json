@@ -1,0 +1,32 @@
+{
+  "clients": [
+    {
+      "name": "Santander",
+      "preNDA": false,
+      "engagement": "pilot",
+      "status": "active",
+      "value_c": null
+    },
+    {
+      "name": "ING",
+      "preNDA": false,
+      "engagement": "pilot",
+      "status": "active",
+      "value_c": null
+    },
+    {
+      "name": "Finanzinformatik",
+      "preNDA": false,
+      "engagement": "pilot",
+      "status": "active",
+      "value_c": null
+    },
+    {
+      "name": "Gothaer",
+      "preNDA": false,
+      "engagement": "pilot",
+      "status": "active",
+      "value_c": null
+    }
+  ]
+}

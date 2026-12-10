@@ -1,0 +1,430 @@
+# deck.schema
+
+- **meta**:
+  - **version**: v1
+  - **lastUpdated**: 2026-12-04
+  - **company**: AGI Labs
+  - **founder**: Simon Zab
+  - **tagline**: AGI 1st ASI 1st RSI Cores with Self Org Swarm Intelligence with Self-Replication can Foresight serve universal 1st brain can replace and leverage any unit and organization in universe
+  - **coreArchitecture**: AGI (byte-native, non-transformer, 137M params, vocab 256)
+- **i18n**:
+  - **default**: en
+  - **available**:
+    - en
+    - de
+    - ru
+    - zh
+  - **visibleTo**:
+    - **investor**:
+      - en
+      - de
+    - **advisory**:
+      - en
+      - de
+      - ru
+      - zh
+    - **chinaExpert**:
+      - en
+      - zh
+- **design**:
+  - **theme**: default
+  - **logo**: TODO
+  - **colors**:
+    - **bg**: #f5f4f0
+    - **accent**: #E84B14
+    - **text**: #0a0a0a
+  - **fonts**:
+    - **mono**: Courier New
+    - **sans**: TODO
+  - **perInvestorThemeOptIn**: True
+  - **mood**:
+    - calm
+    - joy
+    - relax
+    - curiosity
+    - FOMO
+  - **forbidden**:
+    - fear
+- **thesis**:
+  - **spine**:
+    - agiFirst
+    - asiFirst
+    - rsi
+    - swarmIntelligence
+  - **agiFirst**:
+    - **claim**: AGI 1st
+    - **why**: From static models to self-improving sovereign AI systems — own byte-level, non-transformer core (AGI), deployable inside any isolated perimeter.
+    - **proof**:
+      - NiAH 100% at 64k context, cold start, consumer GPU
+      - 64B tokens -> 64k context curriculum scaling
+    - **numbers**:
+      - **params**: 137M
+      - **vocab**: 256
+      - **context**: 64k
+      - **trainingCostReduction**: 5-20x
+  - **asiFirst**:
+    - **claim**: ASI 1st
+    - **why**: CTM self-learning orchestration + multi-agent correction removes the need for full retraining — compounding capability over static-model competitors.
+    - **proof**:
+    - **numbers**:
+  - **rsi**:
+    - **claim**: RSI Cores
+    - **why**: Self-supervised feedback loops + modular replaceable core layers let the system improve itself without human-in-the-loop retraining cycles.
+    - **proof**:
+    - **numbers**:
+      - **inferenceCostReduction**: 2-10x
+  - **swarmIntelligence**:
+    - **claim**: Self Org Swarm Intelligence with Self-Replication
+    - **why**: Embodied Core line (robots, autonomous cars, autonomous organizations) — potential line, first MVP far sooner than the 5y horizon.
+    - **proof**:
+    - **numbers**:
+  - **edgeVsIncumbents**:
+    - **vs**:
+      - Anthropic
+      - OpenAI
+      - Google DeepMind
+      - xAI
+      - DeepSeek
+      - Mistral
+      - Aleph Alpha
+    - **factor**: 10-100x valuation multiplier from owning the core
+    - **note**: Architecture-first, not brute-force scaling; 100% EU sovereignty; AGI NiAH passed at 64k context
+- **products**:
+  - [1]
+    - **name**: Sovereign Core — AGI
+    - **oneLiner**: Own byte-level, non-transformer architecture; self-improving core (CTM anti-degradation); deployable inside any isolated perimeter.
+    - **status**: poc
+    - **metrics**:
+  - [2]
+    - **name**: Perimeter Defense
+    - **oneLiner**: Mythos-class / XM Cyber-class alternative — simulate & attack the perimeter, real-time log analysis, instant response. Built from scratch, isolated per perimeter.
+    - **status**: idea
+    - **metrics**:
+  - [3]
+    - **name**: Supply-Chain Foresight
+    - **oneLiner**: Palantir Foundry-class tool for supply chains — predict and prevent chain breaks, keep German factories running.
+    - **status**: idea
+    - **metrics**:
+  - [4]
+    - **name**: Second Brain
+    - **oneLiner**: Backup "pocket" brain for a whole company — ERP rethought from the ground up, institutional memory + reasoning on tap.
+    - **status**: idea
+    - **metrics**:
+  - [5]
+    - **name**: Embodied Core
+    - **oneLiner**: Brains for robots, autopilot for cars — potential line (~5y horizon), first MVP far sooner.
+    - **status**: idea
+    - **metrics**:
+  - [6]
+    - **name**: Physical robotics
+    - **oneLiner**: TODO
+    - **status**: idea
+    - **metrics**:
+  - [7]
+    - **name**: Architecture engineering models
+    - **oneLiner**: TODO
+    - **status**: idea
+    - **metrics**:
+  - [8]
+    - **name**: Build brains
+    - **oneLiner**: TODO
+    - **status**: idea
+    - **metrics**:
+  - [9]
+    - **name**: Social intel
+    - **oneLiner**: TODO
+    - **status**: idea
+    - **metrics**:
+- **team**:
+  - **core**:
+    - [1]
+      - **name**: Simon Zab
+      - **role**: Founder & CEO
+      - **wins**:
+        - 20y vision
+        - 50+ decision-maker conversations in 12 months (Bundestag, federal/state/city)
+        - SPRIND roadshows Zurich + Amsterdam
+        - KIT ecosystem
+      - **link**: 
+      - **photo**: 
+    - [2]
+      - **name**: Eduard Gaal (Grom)
+      - **role**: CTO
+      - **wins**:
+        - Lead architecture engineering of the sovereign core AGI: byte-native, non-transformer, 137M params, vocab 256
+        - NiAH 100% at 64k, cold start, consumer GPU
+      - **link**: 
+      - **photo**: 
+    - [3]
+      - **name**: Boris Imenitov
+      - **role**: AI Architect
+      - **wins**:
+        - Toyota (Stuttgart), 12+ years
+        - AI, solution architecture, rapid prototyping
+        - HFT Stuttgart graduate
+        - Multi-agent orchestration, self-supervised loops
+      - **link**: 
+      - **photo**: 
+    - [4]
+      - **name**: Chuan Miao
+      - **role**: ML / GPU Engineer
+      - **wins**:
+        - KIT PostDoc (Anthropomatics & Robotics)
+        - M.Sc. Peking University
+        - SAP — computational nuclear physics, HPC, GPU computing
+        - Direct KIT infrastructure bridge
+      - **link**: 
+      - **photo**: 
+    - [5]
+      - **name**: Stanislav Neuberger
+      - **role**: Enterprise Partnerships
+      - **wins**:
+        - Preferred Supplier at Santander Bank — won procurement vs. Accenture
+        - Active clients: Santander, ING, Finanzinformatik, Gothaer
+        - Anthropic partnership in progress
+      - **link**: 
+      - **photo**: 
+    - [6]
+      - **name**: Leonid Krashevych
+      - **role**: Sales & BizDev · Leon GmbH
+      - **wins**:
+        - Built and ran an international business
+        - Operated a compact logistics center
+        - Worked intensively with Metro, Kaufland and Lidl
+        - Deep sales & procurement expertise
+      - **link**: 
+      - **photo**: 
+    - [7]
+      - **name**: Boris Zavline
+      - **role**: Marketing · B2B Sales Executive · HyperScale
+      - **wins**:
+        - 20+ years international sales/marketing in luxury & retail
+        - Montblanc Regional Director CIS & CEE (8y): 14 distributors, 26 boutiques, 131 points of sale, 18 direct reports
+        - Thomas Sabo International Director (ME/Europe/Turkey/Russia/CIS)
+        - Wortmann (Tamaris, S.Oliver); CEO Around You International; CEO & Founder Luxusbuy; TU Dortmund
+      - **link**: 
+      - **photo**: 
+  - **boards**:
+    - **advisory**:
+      - [1]
+        - **name**: Victor Ammer
+        - **role**: Advisory Board
+        - **wins**:
+          - Took part in a ~$2B private sale; served at C-level of a multi-billion corporation
+          - Managed a ~$150m fund
+          - Built a blockchain payment system regulated in 20 countries — FCA (UK), BaFin (Germany), FINMA (Switzerland), SEC (USA)
+          - Compliance officer/legal expert — St. Gallen, law in Frankfurt
+          - Network at the level of Christine Lagarde — a few hundred people at that level
+          - Founder of the F20 Foundation (~2010)
+          - Based in the USA; part-time Switzerland; previously Dubai
+        - **link**: 
+        - **photo**: 
+      - [2]
+        - **name**: Andre Zayarni
+        - **role**: Advisory Board
+        - **wins**:
+          - Co-founder of Qdrant — ~8% of the global vector-search market (2026)
+          - Introduced personally by the CTO of Microsoft
+          - External advisor — not part of the core team
+        - **link**: 
+        - **photo**: 
+      - [3]
+        - **name**: Pavel Blinchik
+        - **role**: Advisory Board
+        - **wins**:
+          - Ex-Fidelity portfolio manager — managed $2B
+          - Ex-Harvard. Houston, TX (prev. Boston & New York)
+        - **link**: 
+        - **photo**: 
+      - [4]
+        - **name**: Ben Zagoruiko
+        - **role**: Advisory Board
+        - **wins**:
+          - UBS
+        - **link**: 
+        - **photo**: 
+      - [5]
+        - **name**: Olga Khylkouskaya
+        - **role**: Advisory Board
+        - **wins**:
+          - Tech Lead at Google (San Francisco)
+        - **link**: 
+        - **photo**: 
+      - [6]
+        - **name**: Denis Kalinin
+        - **role**: Advisory Board
+        - **wins**:
+          - SAB — HSBC group
+          - Ex-SberTech
+        - **link**: 
+        - **photo**: 
+      - [7]
+        - **name**: Dmitry Yankovski
+        - **role**: Advisory Board
+        - **wins**:
+          - IT lead at MTS Bank
+          - Cybersecurity — deep expertise
+        - **link**: 
+        - **photo**: 
+      - [8]
+        - **name**: Patric
+        - **role**: Advisory Board
+        - **wins**:
+          - Google DeepMind / Gemini (Berlin)
+        - **link**: 
+        - **photo**: 
+    - **supervisory**:
+- **clients**:
+  - [1]
+    - **name**: Santander
+    - **preNDA**: False
+    - **engagement**: pilot
+    - **status**: active
+    - **value_c**: None
+  - [2]
+    - **name**: ING
+    - **preNDA**: False
+    - **engagement**: pilot
+    - **status**: active
+    - **value_c**: None
+  - [3]
+    - **name**: Finanzinformatik
+    - **preNDA**: False
+    - **engagement**: pilot
+    - **status**: active
+    - **value_c**: None
+  - [4]
+    - **name**: Gothaer
+    - **preNDA**: False
+    - **engagement**: pilot
+    - **status**: active
+    - **value_c**: None
+- **traction**:
+  - **numbers**:
+    - **NiAH_context**: 64k
+    - **NiAH_accuracy**: 100% (100 consecutive hits)
+    - **coldStart**: 64B tokens -> 64k curriculum scaling
+    - **advisoryBoardSize**: 8 listed + growing (target 20+)
+    - **activeEnterpriseClients**: 4
+  - **charts**:
+    - valuation_projection_3_scenarios
+    - germany_data_value_growth
+    - ai_companies_valuation_funding
+- **market**:
+  - **tam_v**: 80000000000000
+  - **sam_v**: 5000000000000
+  - **som_v**: None
+  - **targetSegment**: EU Governments (sovereign AI mandate), Defense/CyberSec, large enterprises (ERP-heavy), City/State simulation buyers, Research (KIT, Helmholtz)
+  - **monopolyTargetPct**: 90
+  - **monopolyProbabilityPessimistic**: 0.9
+  - **note**: Economic value of data: Germany >EUR1T, EU >EUR4T, World >$5T scaling to $80T global AI market. Germany data value: EUR15T -> EUR150T over 20-50y (x75): raw data EUR2-5T today -> digitized EUR8-20T -> AI-trained EUR30-70T -> robots+cores EUR80-150T.
+- **ask**:
+  - **round_i**: 10000000
+  - **valuation_v**: 50000000
+  - **equityOffered**: TODO
+  - **instrument**: stille Beteiligung (investor-chosen option)
+  - **votesRetained**: 100
+  - **boardControlPct**: 100
+  - **termSheet**:
+    - **params**: founder-max
+    - **notes**: Pre-seed stage; ask range EUR1M-100M depending on round. Current ~EUR10M valuation (snapshot Nov 2026).
+  - **valuationScenarios**:
+    - **today_v**: 10000000
+    - **2030**:
+      - **aggressive_v**: 5000000000
+      - **base_v**: 2000000000
+      - **conservative_v**: None
+    - **2046**:
+      - **aggressive_v**: 650000000000
+      - **base_v**: 100000000000
+      - **conservative_v**: 5500000000
+  - **sprindDeadline**: 2026-05-29
+- **fundDistribution**:
+  - **reservesPct**: 80
+  - **mainReservePct**: 50
+  - **backupReservePct**: 30
+  - **deploy**:
+    - **totalPct**: 20
+    - **breakdown**:
+      - **computeGpu**: 6
+      - **coreRnD**: 4
+      - **marketingSales**: 5
+      - **dataCuration**: 2
+      - **securityInfra**: 1
+      - **legalIp**: 2
+    - **note**: Marketing & Sales 5% paid, rest of growth organic (Revolut / ChatGPT pattern).
+- **objectivesSpace**:
+  - **I_speed**:
+    - **ttc**: None
+    - **ttf**: None
+    - **ttw**: None
+  - **II_termSheet**: founder-max
+  - **III_control**:
+    - **atIPO**: TODO
+    - **afterIPO**: TODO
+  - **IV_monopoly**:
+    - **pct**: 90
+    - **probabilityPessimistic**: 0.9
+  - **V_investorChampion**: refers all GP/LP, flies in, monthly help, lobbies DE/EU/US/CN/global
+  - **VI_structure**: investor chooses stille Beteiligung, leaves 100% votes (Miller/California pattern)
+  - **VI_timing**: deck sent months before round; investor rushes us
+- **urgency**:
+  - **seatsTotal**: None
+  - **seatsTaken**: None
+  - **deadline**: 2026-05-29 (SPRIND)
+  - **whoIsIn**:
+- **investors**:
+  - [1]
+    - **id**: inv-001
+    - **name**: TODO
+    - **thesis**: TODO
+    - **portfolioFit**: TODO
+    - **theme**: default
+    - **visibleSections**:
+      - thesis
+      - products
+      - team
+      - traction
+      - market
+      - ask
+      - objectivesSpace
+      - urgency
+    - **sliders**:
+      - **check_i**: None
+      - **valuation_v**: 50000000
+      - **equity**: None
+    - **link**: token-TODO
+- **access**:
+  - **tiers**:
+    - **investor**:
+      - thesis
+      - products
+      - team
+      - traction
+      - market
+      - ask
+      - objectivesSpace
+      - urgency
+    - **advisory**:
+      - thesis
+      - products
+      - team
+      - traction
+      - market
+      - roadmap
+    - **chinaExpert**:
+      - thesis.<one-block-only>
+  - **hiddenFromInvestor**:
+    - internalNumbers
+    - clientNamesPreNDA
+    - otherInvestorTerms
+- **analytics**:
+  - **endpoint**: TODO
+  - **track**:
+    - open
+    - dwell
+    - sectionViews
+    - sliderMoves
+    - scrollDrop
+    - lang
+    - device

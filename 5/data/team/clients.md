@@ -1,0 +1,27 @@
+# clients
+
+- **clients**:
+  - [1]
+    - **name**: Santander
+    - **preNDA**: False
+    - **engagement**: pilot
+    - **status**: active
+    - **value_c**: None
+  - [2]
+    - **name**: ING
+    - **preNDA**: False
+    - **engagement**: pilot
+    - **status**: active
+    - **value_c**: None
+  - [3]
+    - **name**: Finanzinformatik
+    - **preNDA**: False
+    - **engagement**: pilot
+    - **status**: active
+    - **value_c**: None
+  - [4]
+    - **name**: Gothaer
+    - **preNDA**: False
+    - **engagement**: pilot
+    - **status**: active
+    - **value_c**: None

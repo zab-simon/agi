@@ -1,0 +1,54 @@
+{
+  "market": {
+    "tam_v": 80000000000000,
+    "sam_v": 5000000000000,
+    "som_v": null,
+    "targetSegment": "EU Governments (sovereign AI mandate), Defense/CyberSec, large enterprises (ERP-heavy), City/State simulation buyers, Research (KIT, Helmholtz)",
+    "monopolyTargetPct": 90,
+    "monopolyProbabilityPessimistic": 0.9,
+    "note": "Economic value of data: Germany >EUR1T, EU >EUR4T, World >$5T scaling to $80T global AI market. Germany data value: EUR15T -> EUR150T over 20-50y (x75): raw data EUR2-5T today -> digitized EUR8-20T -> AI-trained EUR30-70T -> robots+cores EUR80-150T."
+  },
+  "ask": {
+    "round_i": 10000000,
+    "valuation_v": 50000000,
+    "equityOffered": "TODO",
+    "instrument": "stille Beteiligung (investor-chosen option)",
+    "votesRetained": 100,
+    "boardControlPct": 100,
+    "termSheet": {
+      "params": "founder-max",
+      "notes": "Pre-seed stage; ask range EUR1M-100M depending on round. Current ~EUR10M valuation (snapshot Nov 2026)."
+    },
+    "valuationScenarios": {
+      "today_v": 10000000,
+      "2030": {
+        "aggressive_v": 5000000000,
+        "base_v": 2000000000,
+        "conservative_v": null
+      },
+      "2046": {
+        "aggressive_v": 650000000000,
+        "base_v": 100000000000,
+        "conservative_v": 5500000000
+      }
+    },
+    "sprindDeadline": "2026-05-29"
+  },
+  "fundDistribution": {
+    "reservesPct": 80,
+    "mainReservePct": 50,
+    "backupReservePct": 30,
+    "deploy": {
+      "totalPct": 20,
+      "breakdown": {
+        "computeGpu": 6,
+        "coreRnD": 4,
+        "marketingSales": 5,
+        "dataCuration": 2,
+        "securityInfra": 1,
+        "legalIp": 2
+      },
+      "note": "Marketing & Sales 5% paid, rest of growth organic (Revolut / ChatGPT pattern)."
+    }
+  }
+}
