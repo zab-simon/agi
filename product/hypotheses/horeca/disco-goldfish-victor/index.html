@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Restaurant Goldfish × AGI — Gewinn-Kern</title>
-<meta name="description" content="Jeden Samstag bleiben ≈470 € Gewinn auf dem Tisch liegen.">
+<meta name="description" content="Bis zu ≈3.960 € mehr Gewinn pro Samstag — optimistisches Szenario. Alle Daten bleiben in Ihrem Büro.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
-<meta property="og:title" content="Restaurant Goldfish: Jeden Samstag bleiben ≈470 € Gewinn auf dem Tisch liegen.">
+<meta property="og:title" content="Restaurant Goldfish: bis zu ≈3.960 € mehr Gewinn pro Samstag">
 <meta property="og:description" content="Vier Geschenke für diesen Samstag und ein selbstlernender Gewinn-Kern, den Restaurants in der EU noch nicht haben.">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -240,6 +240,9 @@ footer{padding:28px 0 48px;font-size:11px;color:var(--muted)}
   .fwrap{grid-template-columns:1fr;grid-template-areas:"a" "t" "g" "e" "b" "s" "c"}
   .fp>svg{flex:none;height:auto}
 }
+.scnpill{display:inline-block;vertical-align:middle;position:relative;top:-4px;margin-left:8px;font:700 10.5px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#7A5715;background:var(--gold-l);border-radius:999px;padding:5px 9px;white-space:nowrap}
+.scnpill.opt{background:#B8862B;color:#fff}
+.gr b.sn{color:#7A5715;font-weight:800}.gr b.sn.opt{color:#B8862B;text-transform:uppercase;letter-spacing:.04em}
 .fsec{display:flex;gap:8px;align-items:flex-start;margin-top:7px;padding:6px 10px;border-radius:10px;background:#FDECEA;border:1px solid #F2B8B2;border-left:4px solid #C62828;color:#5F1414;font-size:12px;line-height:1.35;text-decoration:none}
 .fsec .hl{color:#C62828;font-weight:800;background:none;padding:0}
 .fsec svg{flex:none;width:15px;height:15px;margin-top:1px}
@@ -287,7 +290,7 @@ footer{padding:28px 0 48px;font-size:11px;color:var(--muted)}
   </div>
   <div class="fp fgrow">
     <div class="ph gph"><span data-i="f_gh"></span>
-      </div>
+      <div class="scn fscn" id="fscn"><button data-s="2" class="on" data-i="fs2"></button><button data-s="1" data-i="fs1"></button><button data-s="0" data-i="fs0"></button></div></div>
     <div class="gbig"><span class="gl" data-i="f_g10"></span><span class="gv" id="g10v">0</span><span class="gr" id="g10r"></span></div>
     <svg id="grow" viewBox="0 0 640 290" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Cumulative additional profit, 3 months to 10 years"></svg>
   </div>
@@ -387,7 +390,9 @@ footer{padding:28px 0 48px;font-size:11px;color:var(--muted)}
   <div class="calc">
     <div class="card"><div id="inputs"></div></div>
     <div class="card">
-            <div class="out" id="out"></div>
+      <div class="scn" id="scn"><button data-s="2" class="on" data-i="s2"></button><button data-s="1" data-i="s1"></button><button data-s="0" data-i="s0"></button></div>
+      <div class="out" id="out"></div>
+      <div class="rb" id="rangeE"></div>
       <div class="prob" id="prob"></div>
       <div class="bars" id="contrib"></div>
       <div style="margin-top:14px" id="toggles"></div>
@@ -487,20 +492,20 @@ ru:{
  c_sub:"Каждая суббота становится измеряемым экспериментом. Ядро учится на вашей кассе, бронях и буфете и становится лучше каждую неделю. Ваши 40 лет опыта задают правила; ядро считает со скоростью, недоступной никакой команде.",
  c_svgnote:"Круглый стол: «Золотая рыбка» в центре получает ценность; ядро сверху учится на каждом канале.",
  mods:[
-  ["Бронирование для агентов и консьерж 24/7","Свободные столы видны ИИ-агентам (Google, ChatGPT, Muse, WhatsApp, Telegram). Отвечает в 2 часа ночи на RU / DE / EN. Предоплата онлайн.","+3% гостей в субботу"],
-  ["Самообучающийся оптимизатор субботы","Каждую неделю тестирует тему, артиста, пакеты напитков и предложения по столам. Оставляет то, что приносит больше, остальное убирает.","+5% к напиткам на гостя"],
-  ["Прогноз буфета и учёт отходов камерой","Прогноз гостей на 7 дней вперёд. Камера у стойки возврата измеряет, что возвращается. Кухня готовит по прогнозу.","Себестоимость еды −2 пп"],
-  ["Динамические цены и предоплаченные столы","Ранняя бронь, лучшие столы, групповые тарифы. Предоплата убирает неявки.","+€1 к среднему билету"],
-  ["B2B-агент для пустых будней","Находит компании в радиусе 30 км и предлагает им корпоративы и новогодние вечера — например, Mercedes-Benz Global Logistics Center (2 650 сотрудников), Daimler Truck Wörth (≈10 000).","+5 частных мероприятий в год"],
-  ["Командный пункт владельца","Один экран каждый понедельник: прибыль по каналам, что выросло, где утекло, план персонала на следующую субботу.","Переменный персонал −0,5 пп"]
+  ["Бронирование для агентов и консьерж 24/7","Свободные столы видны ИИ-агентам (Google, ChatGPT, Muse, WhatsApp, Telegram). Отвечает в 2 часа ночи на RU / DE / EN. Предоплата онлайн.","+3–10% гостей в субботу"],
+  ["Самообучающийся оптимизатор субботы","Каждую неделю тестирует тему, артиста, пакеты напитков и предложения по столам. Оставляет то, что приносит больше, остальное убирает.","+5–15% к напиткам на гостя"],
+  ["Прогноз буфета и учёт отходов камерой","Прогноз гостей на 7 дней вперёд. Камера у стойки возврата измеряет, что возвращается. Кухня готовит по прогнозу.","Себестоимость еды −2…−5 пп"],
+  ["Динамические цены и предоплаченные столы","Ранняя бронь, лучшие столы, групповые тарифы. Предоплата убирает неявки.","+€1–4 к среднему билету"],
+  ["B2B-агент для пустых будней","Находит компании в радиусе 30 км и предлагает им корпоративы и новогодние вечера — например, Mercedes-Benz Global Logistics Center (2 650 сотрудников), Daimler Truck Wörth (≈10 000).","+5–25 частных мероприятий в год"],
+  ["Командный пункт владельца","Один экран каждый понедельник: прибыль по каналам, что выросло, где утекло, план персонала на следующую субботу.","Переменный персонал −0,5…−1,5 пп"]
  ],
  k_k:"04 · Калькулятор",k_h:"Ваши цифры, ваше решение",
- k_sub:"Поставьте ползунки на свои реальные значения. Видно сегодня и пессимистичный сценарий — расчёт сознательно осторожный.",
- s0:"Пессимистичный",s1:"Базовый",s2:"Максимальный",
+ k_sub:"Поставьте ползунки на свои реальные значения. Видно сегодня, выбранный сценарий и весь диапазон.",
+ s0:"Пессимистичный",s1:"Средний",s2:"Оптимистичный",
  in:["Гостей в субботу","Вход на гостя","Напитки на гостя","Суббот в год","Частных мероприятий в год","Оборот на мероприятие","Постоянные затраты в год","Ядро и данные в год"],
  o:["Оборот","Прибыль (EBITDA)","Маржа","Прибыль ×","NPV 5 лет (12%)","Стоимость при 4× EBITDA"],
  today:"сегодня",rangeLbl:"Прибыль с ядром — диапазон по сценариям",
- prob:["Вероятность достичь хотя бы пессимистичного сценария за 12 месяцев: ≈55%","Вероятность достичь хотя бы базового сценария за 12 месяцев: ≈30%","Вероятность достичь максимального сценария за 12 месяцев: ≈10%"],
+ prob:["Вероятность достичь хотя бы пессимистичного сценария за 12 месяцев: ≈55%","Вероятность достичь хотя бы среднего сценария за 12 месяцев: ≈30%","Вероятность достичь оптимистичного сценария за 12 месяцев: ≈10%"],
  contribLbl:"Самостоятельный вклад каждого модуля в прибыль",
  k_note:"Эффекты модулей действуют вместе; каждая полоса показывает самостоятельный вклад. Постоянные затраты по умолчанию дают 10% маржи сегодня. NPV: первый год — 50% эффекта.",
  m_k:"05 · Рынок",m_h:"Сравнение: русскоязычные ивент-рестораны Германии",
@@ -547,20 +552,20 @@ de:{
  c_sub:"Jeder Samstag wird zu einem gemessenen Experiment. Der Kern lernt aus Ihrer Kasse, Ihren Reservierungen und Ihrem Buffet und wird jede Woche besser. Ihre 40 Jahre Erfahrung setzen die Regeln; der Kern rechnet in einem Tempo, das kein Team erreicht.",
  c_svgnote:"Runder Tisch: Goldfish in der Mitte erhält den Wert; der Kern oben lernt aus jedem Kanal.",
  mods:[
-  ["Agentenfähige Buchung & 24/7-Concierge","Freie Tische für KI-Agenten sichtbar (Google, ChatGPT, Muse, WhatsApp, Telegram). Antwortet um 2 Uhr nachts auf RU / DE / EN. Anzahlung online.","+3 % Gäste pro Samstag"],
-  ["Selbstlernender Samstags-Optimierer","Testet jede Woche Motto, Künstler, Getränkepakete und Tischangebote. Behält, was mehr bringt, verwirft den Rest.","+5 % Getränkeumsatz pro Gast"],
-  ["Buffet-Prognose & Abfall-Erkennung","Prognostiziert Gäste 7 Tage im Voraus. Eine Kamera an der Rücklaufstation misst, was zurückkommt. Die Küche kocht nach Prognose.","Wareneinsatz −2 Pp."],
-  ["Dynamische Preise & vorausbezahlte Tische","Frühbucher-, Premium-Tisch- und Gruppenstufen. Vorausbezahlte Plätze beenden No-Shows.","+1 € Durchschnittsticket"],
-  ["B2B-Agent für leere Wochentage","Findet und kontaktiert Firmen im Umkreis von 30 km für Teamevents und Weihnachtsfeiern — z. B. Mercedes-Benz Global Logistics Center (2.650 Beschäftigte), Daimler Truck Wörth (≈10.000).","+5 private Veranstaltungen pro Jahr"],
-  ["Kommandostand für den Inhaber","Ein Bildschirm jeden Montag: Gewinn je Kanal, was gewachsen ist, wo Geld verloren ging, Personalplan für den nächsten Samstag.","Variables Personal −0,5 Pp."]
+  ["Agentenfähige Buchung & 24/7-Concierge","Freie Tische für KI-Agenten sichtbar (Google, ChatGPT, Muse, WhatsApp, Telegram). Antwortet um 2 Uhr nachts auf RU / DE / EN. Anzahlung online.","+3–10 % Gäste pro Samstag"],
+  ["Selbstlernender Samstags-Optimierer","Testet jede Woche Motto, Künstler, Getränkepakete und Tischangebote. Behält, was mehr bringt, verwirft den Rest.","+5–15 % Getränkeumsatz pro Gast"],
+  ["Buffet-Prognose & Abfall-Erkennung","Prognostiziert Gäste 7 Tage im Voraus. Eine Kamera an der Rücklaufstation misst, was zurückkommt. Die Küche kocht nach Prognose.","Wareneinsatz −2 bis −5 Pp."],
+  ["Dynamische Preise & vorausbezahlte Tische","Frühbucher-, Premium-Tisch- und Gruppenstufen. Vorausbezahlte Plätze beenden No-Shows.","+1–4 € Durchschnittsticket"],
+  ["B2B-Agent für leere Wochentage","Findet und kontaktiert Firmen im Umkreis von 30 km für Teamevents und Weihnachtsfeiern — z. B. Mercedes-Benz Global Logistics Center (2.650 Beschäftigte), Daimler Truck Wörth (≈10.000).","+5–25 private Veranstaltungen pro Jahr"],
+  ["Kommandostand für den Inhaber","Ein Bildschirm jeden Montag: Gewinn je Kanal, was gewachsen ist, wo Geld verloren ging, Personalplan für den nächsten Samstag.","Variables Personal −0,5 bis −1,5 Pp."]
  ],
  k_k:"04 · Rechner",k_h:"Ihre Zahlen, Ihr Urteil",
- k_sub:"Stellen Sie die Regler auf Ihre echten Werte. Sie sehen heute und das pessimistische Szenario — bewusst vorsichtig gerechnet.",
- s0:"Pessimistisch",s1:"Basis",s2:"Chance",
+ k_sub:"Stellen Sie die Regler auf Ihre echten Werte. Sie sehen heute, das gewählte Szenario und die gesamte Spanne.",
+ s0:"Pessimistisch",s1:"Mittel",s2:"Optimistisch",
  in:["Gäste pro Samstag","Eintritt pro Gast","Getränke pro Gast","Samstage pro Jahr","Private Veranstaltungen pro Jahr","Umsatz pro Veranstaltung","Fixkosten pro Jahr","Kosten Kern & Daten pro Jahr"],
  o:["Umsatz","Gewinn (EBITDA)","Marge","Gewinn ×","Barwert 5 Jahre (12 %)","Wert bei 4× EBITDA"],
  today:"heute",rangeLbl:"Gewinn mit Kern — Spanne über alle Szenarien",
- prob:["Wahrscheinlichkeit, mindestens das pessimistische Szenario in 12 Monaten zu erreichen: ≈55 %","Wahrscheinlichkeit, mindestens das Basisszenario in 12 Monaten zu erreichen: ≈30 %","Wahrscheinlichkeit, das Chancen-Szenario in 12 Monaten zu erreichen: ≈10 %"],
+ prob:["Wahrscheinlichkeit, mindestens das pessimistische Szenario in 12 Monaten zu erreichen: ≈55 %","Wahrscheinlichkeit, mindestens das mittlere Szenario in 12 Monaten zu erreichen: ≈30 %","Wahrscheinlichkeit, das optimistische Szenario in 12 Monaten zu erreichen: ≈10 %"],
  contribLbl:"Eigenständiger Gewinnbeitrag je Modul",
  k_note:"Die Moduleffekte wirken zusammen; jeder Balken zeigt den eigenständigen Beitrag. Fixkosten sind so voreingestellt, dass heute 10 % Marge entstehen. Barwert: Jahr 1 mit 50 % Anlauf.",
  m_k:"05 · Markt",m_h:"Vergleich: russischsprachige Event-Restaurants in Deutschland",
@@ -607,20 +612,20 @@ en:{
  c_sub:"Every Saturday becomes a measured experiment. The core learns from your own till, bookings and buffet and gets better every week. Your 40 years of judgement set the rules; the core does the arithmetic at a speed no team can match.",
  c_svgnote:"Round table: Goldfish in the centre receives the value; the core on top learns from every channel.",
  mods:[
-  ["Agent-ready booking & 24/7 concierge","Free tables visible to AI agents (Google, ChatGPT, Muse, WhatsApp, Telegram). Answers in RU / DE / EN at 2 a.m. Deposits online.","+3% guests per Saturday"],
-  ["Self-learning Saturday optimiser","Tests theme, artist, drinks packages and table offers every week. Keeps what earns more, drops what does not.","+5% drinks spend per guest"],
-  ["Buffet forecast & waste vision","Forecasts guests 7 days ahead. A camera over the return station measures what comes back. Kitchen cooks to forecast.","Food cost −2 pp"],
-  ["Dynamic prices & prepaid tables","Early-bird, prime-table and group tiers. Prepaid seats end no-shows.","+€1 average ticket"],
-  ["B2B agent for empty weekdays","Finds and contacts companies within 30 km for team events and Christmas parties — e.g. Mercedes-Benz Global Logistics Center (2,650 staff), Daimler Truck Wörth (≈10,000).","+5 private events per year"],
-  ["Owner command post","One screen every Monday: profit per channel, what grew, what leaked, staff plan for next Saturday.","Variable staff −0.5 pp"]
+  ["Agent-ready booking & 24/7 concierge","Free tables visible to AI agents (Google, ChatGPT, Muse, WhatsApp, Telegram). Answers in RU / DE / EN at 2 a.m. Deposits online.","+3–10% guests per Saturday"],
+  ["Self-learning Saturday optimiser","Tests theme, artist, drinks packages and table offers every week. Keeps what earns more, drops what does not.","+5–15% drinks spend per guest"],
+  ["Buffet forecast & waste vision","Forecasts guests 7 days ahead. A camera over the return station measures what comes back. Kitchen cooks to forecast.","Food cost −2 to −5 pp"],
+  ["Dynamic prices & prepaid tables","Early-bird, prime-table and group tiers. Prepaid seats end no-shows.","+€1–4 average ticket"],
+  ["B2B agent for empty weekdays","Finds and contacts companies within 30 km for team events and Christmas parties — e.g. Mercedes-Benz Global Logistics Center (2,650 staff), Daimler Truck Wörth (≈10,000).","+5–25 private events per year"],
+  ["Owner command post","One screen every Monday: profit per channel, what grew, what leaked, staff plan for next Saturday.","Variable staff −0.5 to −1.5 pp"]
  ],
  k_k:"04 · Calculator",k_h:"Your numbers, your judgement",
- k_sub:"Move the sliders to your real figures. You see today and the pessimistic scenario — deliberately conservative.",
- s0:"Pessimistic",s1:"Base",s2:"Upside",
+ k_sub:"Move the sliders to your real figures. You see today, the chosen scenario and the full range.",
+ s0:"Pessimistic",s1:"Middle",s2:"Optimistic",
  in:["Guests per Saturday","Ticket per guest","Drinks per guest","Saturdays per year","Private events per year","Revenue per event","Fixed costs per year","Core & data costs per year"],
  o:["Revenue","Profit (EBITDA)","Margin","Profit ×","NPV 5 years (12%)","Value at 4× EBITDA"],
  today:"today",rangeLbl:"Profit with core — range across scenarios",
- prob:["Probability of reaching at least the pessimistic scenario within 12 months: ≈55%","Probability of reaching at least the base scenario within 12 months: ≈30%","Probability of reaching the upside scenario within 12 months: ≈10%"],
+ prob:["Probability of reaching at least the pessimistic scenario within 12 months: ≈55%","Probability of reaching at least the middle scenario within 12 months: ≈30%","Probability of reaching the optimistic scenario within 12 months: ≈10%"],
  contribLbl:"Stand-alone profit contribution per module",
  k_note:"Module effects are applied together; each bar shows its stand-alone contribution. Fixed costs default to the value that reproduces a 10% margin today. NPV: year 1 at 50% ramp-up.",
  m_k:"05 · Market",m_h:"Benchmark: Russian-speaking event restaurants in Germany",
@@ -642,7 +647,7 @@ en:{
  ct_h:"One message — and we start on Saturday.",ct_sub:"Data stays in Germany. GDPR by design.",
  foot:"≈ = estimate from public data: DEHOGA and Destatis benchmarks, venue websites and reviews, company announcements from China and the US, September–December 2026. Replaced by your own figures in week 1."
 },
-ka:{"nav0": "საჩუქარი",  "nav2": "ბაზარი", "nav3": "ფანჯარა", "nav4": "ბირთვი", "nav5": "კალკულატორი", "nav6": "პილოტი", "nav7": "ეკონომიკა", "kicker": "Restaurant Goldfish · Germersheim", "cta1": "დიახ, ვიწყებთ",   "wa": "Давай начнём пилот для «Золотой рыбки» в эту субботу.", "g_k": "01 · საჩუქარი", "g_h": "ოთხი რამ, რაც ამ შაბათსვე იმუშავებს", "g_sub": "უფასოდ და პირობების გარეშე.", "g1h": "სამუშაო საათები Google-ში", "g1": "Google-ში ახლა წერია: შაბათი 18:00–00:00. თუ საღამო უფრო დიდხანს გრძელდება, სტუმრები და AI-აგენტები ფიქრობენ, რომ შუაღამის შემდეგ დახურულია. გასწორებას 5 წუთი სჭირდება Google Business Profile-ში.", "g2h": "ჯავშანი 20:00-ის შემდეგ", "g2": "ტელეფონი 20:00-მდე პასუხობს, სტუმრები კი შაბათზე ხშირად საღამოს თანხმდებიან. WhatsApp-ით ჯავშნის ბმული Google-ში და საიტზე — 10 წუთის საქმე, ამ შაბათსვე იმუშავებს.", "g3h": "წერილი კომპანიებისთვის", "g3": "მზა ტექსტი გერმანულად კადრების განყოფილებებისა და ღონისძიებების ორგანიზატორებისთვის 30 კმ რადიუსში.", "g4h": "სასმელის პაკეტები მაგიდაზე", "g4": "შეფასებებში გვხვდება შენიშვნები სასმელის ფასებზე. პაკეტი „ბოთლი + თანმხლები სასმელები + ხილი“ ფიქსირებულ ფასად, წინასწარი შეკვეთით, ფასის საკითხს ხსნის და საშუალო ჩეკს ზრდის.", "copy": "წერილის კოპირება", "copied": "დაკოპირდა ✔",         "w_k": "02 · ფანჯარა", "w_h": "რა შეიცვალა ბოლო სამ თვეში", "w_c": "აშშ-ში სტუმრის აგენტი ახლა თავად ჯავშნის მის მაგივრად. ჩინეთში ყველა გამყიდველი იღებს AI-ს, რომელიც მის მოგებას კითხულობს. ევროკავშირში სტუმარი ჯერ კიდევ თავად რეკავს — და დაწესებულება, რომელიც მხოლოდ ტელეფონით, 10-დან 20-მდეა ხელმისაწვდომი, აგენტებისთვის უხილავია. ეს სიცარიელე Goldfish-ის ფანჯარაა: ≈12–24 თვე, სანამ ეს აქ სტანდარტად იქცევა.", "c_k": "03 · ბირთვი", "c_h": "ერთი თვითსწავლადი მარყუჟი თქვენი შაბათის გარშემო", "c_sub": "ყოველი შაბათი გაზომვად ექსპერიმენტად იქცევა. ბირთვი სწავლობს თქვენი სალაროს, ჯავშნებისა და ბუფეტის მონაცემებზე და ყოველ კვირას უკეთესი ხდება. თქვენი 40 წლის გამოცდილება წესებს ადგენს; ბირთვი ისეთი სისწრაფით ითვლის, რომელიც არცერთ გუნდს არ შეუძლია.", "c_svgnote": "მრგვალი მაგიდა: Goldfish ცენტრში იღებს ღირებულებას; ბირთვი ზემოთ სწავლობს ყველა არხიდან.", "mods": [["აგენტებისთვის ჯავშანი და კონსიერჟი 24/7", "თავისუფალი მაგიდები AI-აგენტებისთვის ხილულია (Google, ChatGPT, Muse, WhatsApp, Telegram). ღამის 2 საათზეც პასუხობს RU / DE / EN. წინასწარი გადახდა ონლაინ.", "+3% სტუმარი შაბათს"], ["შაბათის თვითსწავლადი ოპტიმიზატორი", "ყოველ კვირას ტესტავს თემას, არტისტს, სასმელის პაკეტებს და მაგიდების შეთავაზებებს. ტოვებს იმას, რაც მეტს მოაქვს, დანარჩენს აქრობს.", "+5% სასმელზე ერთ სტუმარზე"], ["ბუფეტის პროგნოზი და ნარჩენების კამერა", "სტუმრების პროგნოზი 7 დღით ადრე. დაბრუნების დახლთან კამერა ზომავს, რა ბრუნდება. სამზარეულო პროგნოზით ამზადებს.", "საკვების თვითღირებულება −2 პ.პ."], ["დინამიკური ფასები და წინასწარ გადახდილი მაგიდები", "ადრეული ჯავშანი, საუკეთესო მაგიდები, ჯგუფური ტარიფები. წინასწარი გადახდა აქრობს გამოუცხადებლობას.", "+1 € საშუალო ბილეთზე"], ["B2B-აგენტი ცარიელი სამუშაო დღეებისთვის", "პოულობს კომპანიებს 30 კმ რადიუსში და სთავაზობს კორპორატივებსა და საახალწლო საღამოებს — მაგ., Mercedes-Benz Global Logistics Center (2 650 თანამშრომელი), Daimler Truck Wörth (≈10 000).", "+5 კერძო ღონისძიება წელიწადში"], ["მფლობელის სამეთაურო პუნქტი", "ერთი ეკრანი ყოველ ორშაბათს: მოგება არხების მიხედვით, რა გაიზარდა, სად დაიკარგა, პერსონალის გეგმა მომდევნო შაბათისთვის.", "ცვლადი პერსონალი −0,5 პ.პ."]], "k_k": "04 · კალკულატორი", "k_h": "თქვენი ციფრები, თქვენი გადაწყვეტილება", "k_sub": "სლაიდერები დააყენეთ თქვენს რეალურ მნიშვნელობებზე. ჩანს დღევანდელი და პესიმისტური სცენარი — განზრახ ფრთხილი გათვლით.", "s0": "პესიმისტური", "s1": "საბაზისო", "s2": "მაქსიმალური", "in": ["სტუმრები შაბათს", "შესვლა ერთ სტუმარზე", "სასმელი ერთ სტუმარზე", "შაბათები წელიწადში", "კერძო ღონისძიებები წელიწადში", "ბრუნვა ერთ ღონისძიებაზე", "მუდმივი ხარჯები წელიწადში", "ბირთვი და მონაცემები წელიწადში"], "o": ["ბრუნვა", "მოგება (EBITDA)", "მარჟა", "მოგება ×", "NPV 5 წელი (12%)", "ღირებულება 4× EBITDA-ზე"], "today": "დღეს", "rangeLbl": "მოგება ბირთვით — დიაპაზონი სცენარების მიხედვით", "prob": ["ალბათობა, რომ 12 თვეში მიიღწევა სულ მცირე პესიმისტური სცენარი: ≈55%", "ალბათობა, რომ 12 თვეში მიიღწევა სულ მცირე საბაზისო სცენარი: ≈30%", "ალბათობა, რომ 12 თვეში მიიღწევა მაქსიმალური სცენარი: ≈10%"], "contribLbl": "თითოეული მოდულის დამოუკიდებელი წვლილი მოგებაში", "k_note": "მოდულების ეფექტები ერთად მოქმედებს; თითოეული ზოლი აჩვენებს დამოუკიდებელ წვლილს. მუდმივი ხარჯები ნაგულისხმევად იძლევა დღევანდელ 10%-იან მარჟას. NPV: პირველი წელი — ეფექტის 50%.", "m_k": "05 · ბაზარი", "m_h": "შედარება: რუსულენოვანი ივენთ-რესტორნები გერმანიაში", "m_sub": "იგივე ფორმატი — შაბათის ბუფეტი, შოუ, კარაოკე, ქორწილები — ბადენ-ვიურტემბერგიდან ბერლინამდე და ჩრდილოეთ რაინ-ვესტფალიამდე. ბრუნვა შეფასებულია როგორც ფასი × ტევადობა × სამუშაო დღეები (≈, ±50%).", "m_tot": "სეგმენტი გერმანიაში ≈ 150–300 დაწესებულება · ≈ 0,15–0,4 მლრდ € ბრუნვა წელიწადში · ტიპური მარჟა ≈ 5–12%.", "e_k": "06 · ეკონომიკა", "e_h": "Goldfish დღეს — მოდელი ღია მონაცემებით", "e_f": "რა ჩანს გარედან", "f1": "თემატური შაბათები 45 €-ად ერთ ადამიანზე: ბუფეტი, ცოცხალი პროგრამა, კარაოკე", "f2": "ქორწილები, დაბადების დღეები და კორპორატივები სხვა დღეებში", "f3": "ჯავშანი ტელეფონით, ორშაბათი–შაბათი 10:00–20:00", "f4": "4,8 / 5 Google-ის ~600 შეფასებით", "f5": "Impressum-ში არ არის სამართლებრივი ფორმა და რეესტრის ნომერი — ანგარიშგება არ ქვეყნდება, ამიტომ ციფრები მოდელირებულია", "e_m": "შეფასებითი დიაპაზონი", "e_note": "მოდელი: სტუმრები შაბათს × (შესვლა + სასმელი) × 50 შაბათი + კერძო ღონისძიებები. ხარჯები კალიბრირებულია გერმანული დარგობრივი მონაცემებით: საკვების თვითღირებულება ≈32 ცენტი 1 €-ზე, პერსონალი ბრუნვის 30–40%, რესტორნის საშუალო რენტაბელობა 3,3%, საუკეთესოები ≈12,5%. მუქი მონაკვეთი = 0-დან მინიმუმამდე, ღია = მინიმუმიდან მაქსიმუმამდე.", "p_k": "07 · პილოტი", "p_h": "პილოტი 8 შაბათზე", "p_sub": "თქვენი „დიახ“-ის გარეშე არაფერი იცვლება. ყოველი ცვლილება იზომება ევროში თქვენივე საბაზისო დონესთან შედარებით.", "p1w": "კვირა 0", "p1": "სალაროს ექსპორტის, ჯავშნებისა და ბუფეტის წონების მიერთება — ერთი დღე.", "p2w": "კვირები 1–2", "p2": "საბაზისო დონე: ბირთვი მხოლოდ აკვირდება და პროგნოზირებს.", "p3w": "კვირები 3–8", "p3": "ბირთვი გთავაზობთ, თქვენ ამტკიცებთ ყოველ ცვლილებას. ყველაფერი იზომება საბაზისო დონესთან შედარებით.", "p4w": "კვირა 8", "p4": "შედეგი ევროში. თქვენ წყვეტთ, გავაგრძელოთ თუ არა.", "ct_h": "ერთი შეტყობინება — და შაბათს ვიწყებთ.", "ct_sub": "მონაცემები გერმანიაში რჩება. DSGVO თავიდანვე.", "foot": "≈ = შეფასება ღია მონაცემებით: DEHOGA-სა და Destatis-ის დარგობრივი მაჩვენებლები, დაწესებულებების საიტები და შეფასებები, ჩინეთისა და აშშ-ის კომპანიების განცხადებები, სექტემბერი–დეკემბერი 2026. პირველივე კვირიდან იცვლება თქვენი ციფრებით."}};
+ka:{"nav0": "საჩუქარი",  "nav2": "ბაზარი", "nav3": "ფანჯარა", "nav4": "ბირთვი", "nav5": "კალკულატორი", "nav6": "პილოტი", "nav7": "ეკონომიკა", "kicker": "Restaurant Goldfish · Germersheim", "cta1": "დიახ, ვიწყებთ",   "wa": "Давай начнём пилот для «Золотой рыбки» в эту субботу.", "g_k": "01 · საჩუქარი", "g_h": "ოთხი რამ, რაც ამ შაბათსვე იმუშავებს", "g_sub": "უფასოდ და პირობების გარეშე.", "g1h": "სამუშაო საათები Google-ში", "g1": "Google-ში ახლა წერია: შაბათი 18:00–00:00. თუ საღამო უფრო დიდხანს გრძელდება, სტუმრები და AI-აგენტები ფიქრობენ, რომ შუაღამის შემდეგ დახურულია. გასწორებას 5 წუთი სჭირდება Google Business Profile-ში.", "g2h": "ჯავშანი 20:00-ის შემდეგ", "g2": "ტელეფონი 20:00-მდე პასუხობს, სტუმრები კი შაბათზე ხშირად საღამოს თანხმდებიან. WhatsApp-ით ჯავშნის ბმული Google-ში და საიტზე — 10 წუთის საქმე, ამ შაბათსვე იმუშავებს.", "g3h": "წერილი კომპანიებისთვის", "g3": "მზა ტექსტი გერმანულად კადრების განყოფილებებისა და ღონისძიებების ორგანიზატორებისთვის 30 კმ რადიუსში.", "g4h": "სასმელის პაკეტები მაგიდაზე", "g4": "შეფასებებში გვხვდება შენიშვნები სასმელის ფასებზე. პაკეტი „ბოთლი + თანმხლები სასმელები + ხილი“ ფიქსირებულ ფასად, წინასწარი შეკვეთით, ფასის საკითხს ხსნის და საშუალო ჩეკს ზრდის.", "copy": "წერილის კოპირება", "copied": "დაკოპირდა ✔",         "w_k": "02 · ფანჯარა", "w_h": "რა შეიცვალა ბოლო სამ თვეში", "w_c": "აშშ-ში სტუმრის აგენტი ახლა თავად ჯავშნის მის მაგივრად. ჩინეთში ყველა გამყიდველი იღებს AI-ს, რომელიც მის მოგებას კითხულობს. ევროკავშირში სტუმარი ჯერ კიდევ თავად რეკავს — და დაწესებულება, რომელიც მხოლოდ ტელეფონით, 10-დან 20-მდეა ხელმისაწვდომი, აგენტებისთვის უხილავია. ეს სიცარიელე Goldfish-ის ფანჯარაა: ≈12–24 თვე, სანამ ეს აქ სტანდარტად იქცევა.", "c_k": "03 · ბირთვი", "c_h": "ერთი თვითსწავლადი მარყუჟი თქვენი შაბათის გარშემო", "c_sub": "ყოველი შაბათი გაზომვად ექსპერიმენტად იქცევა. ბირთვი სწავლობს თქვენი სალაროს, ჯავშნებისა და ბუფეტის მონაცემებზე და ყოველ კვირას უკეთესი ხდება. თქვენი 40 წლის გამოცდილება წესებს ადგენს; ბირთვი ისეთი სისწრაფით ითვლის, რომელიც არცერთ გუნდს არ შეუძლია.", "c_svgnote": "მრგვალი მაგიდა: Goldfish ცენტრში იღებს ღირებულებას; ბირთვი ზემოთ სწავლობს ყველა არხიდან.", "mods": [["აგენტებისთვის ჯავშანი და კონსიერჟი 24/7", "თავისუფალი მაგიდები AI-აგენტებისთვის ხილულია (Google, ChatGPT, Muse, WhatsApp, Telegram). ღამის 2 საათზეც პასუხობს RU / DE / EN. წინასწარი გადახდა ონლაინ.", "+3–10% სტუმარი შაბათს"], ["შაბათის თვითსწავლადი ოპტიმიზატორი", "ყოველ კვირას ტესტავს თემას, არტისტს, სასმელის პაკეტებს და მაგიდების შეთავაზებებს. ტოვებს იმას, რაც მეტს მოაქვს, დანარჩენს აქრობს.", "+5–15% სასმელზე ერთ სტუმარზე"], ["ბუფეტის პროგნოზი და ნარჩენების კამერა", "სტუმრების პროგნოზი 7 დღით ადრე. დაბრუნების დახლთან კამერა ზომავს, რა ბრუნდება. სამზარეულო პროგნოზით ამზადებს.", "საკვების თვითღირებულება −2…−5 პ.პ."], ["დინამიკური ფასები და წინასწარ გადახდილი მაგიდები", "ადრეული ჯავშანი, საუკეთესო მაგიდები, ჯგუფური ტარიფები. წინასწარი გადახდა აქრობს გამოუცხადებლობას.", "+1–4 € საშუალო ბილეთზე"], ["B2B-აგენტი ცარიელი სამუშაო დღეებისთვის", "პოულობს კომპანიებს 30 კმ რადიუსში და სთავაზობს კორპორატივებსა და საახალწლო საღამოებს — მაგ., Mercedes-Benz Global Logistics Center (2 650 თანამშრომელი), Daimler Truck Wörth (≈10 000).", "+5–25 კერძო ღონისძიება წელიწადში"], ["მფლობელის სამეთაურო პუნქტი", "ერთი ეკრანი ყოველ ორშაბათს: მოგება არხების მიხედვით, რა გაიზარდა, სად დაიკარგა, პერსონალის გეგმა მომდევნო შაბათისთვის.", "ცვლადი პერსონალი −0,5…−1,5 პ.პ."]], "k_k": "04 · კალკულატორი", "k_h": "თქვენი ციფრები, თქვენი გადაწყვეტილება", "k_sub": "სლაიდერები დააყენეთ თქვენს რეალურ მნიშვნელობებზე. ჩანს დღევანდელი, არჩეული სცენარი და მთელი დიაპაზონი.", "s0": "პესიმისტური", "s1": "საშუალო", "s2": "ოპტიმისტური", "in": ["სტუმრები შაბათს", "შესვლა ერთ სტუმარზე", "სასმელი ერთ სტუმარზე", "შაბათები წელიწადში", "კერძო ღონისძიებები წელიწადში", "ბრუნვა ერთ ღონისძიებაზე", "მუდმივი ხარჯები წელიწადში", "ბირთვი და მონაცემები წელიწადში"], "o": ["ბრუნვა", "მოგება (EBITDA)", "მარჟა", "მოგება ×", "NPV 5 წელი (12%)", "ღირებულება 4× EBITDA-ზე"], "today": "დღეს", "rangeLbl": "მოგება ბირთვით — დიაპაზონი სცენარების მიხედვით", "prob": ["ალბათობა, რომ 12 თვეში მიიღწევა სულ მცირე პესიმისტური სცენარი: ≈55%", "ალბათობა, რომ 12 თვეში მიიღწევა სულ მცირე საშუალო სცენარი: ≈30%", "ალბათობა, რომ 12 თვეში მიიღწევა ოპტიმისტური სცენარი: ≈10%"], "contribLbl": "თითოეული მოდულის დამოუკიდებელი წვლილი მოგებაში", "k_note": "მოდულების ეფექტები ერთად მოქმედებს; თითოეული ზოლი აჩვენებს დამოუკიდებელ წვლილს. მუდმივი ხარჯები ნაგულისხმევად იძლევა დღევანდელ 10%-იან მარჟას. NPV: პირველი წელი — ეფექტის 50%.", "m_k": "05 · ბაზარი", "m_h": "შედარება: რუსულენოვანი ივენთ-რესტორნები გერმანიაში", "m_sub": "იგივე ფორმატი — შაბათის ბუფეტი, შოუ, კარაოკე, ქორწილები — ბადენ-ვიურტემბერგიდან ბერლინამდე და ჩრდილოეთ რაინ-ვესტფალიამდე. ბრუნვა შეფასებულია როგორც ფასი × ტევადობა × სამუშაო დღეები (≈, ±50%).", "m_tot": "სეგმენტი გერმანიაში ≈ 150–300 დაწესებულება · ≈ 0,15–0,4 მლრდ € ბრუნვა წელიწადში · ტიპური მარჟა ≈ 5–12%.", "e_k": "06 · ეკონომიკა", "e_h": "Goldfish დღეს — მოდელი ღია მონაცემებით", "e_f": "რა ჩანს გარედან", "f1": "თემატური შაბათები 45 €-ად ერთ ადამიანზე: ბუფეტი, ცოცხალი პროგრამა, კარაოკე", "f2": "ქორწილები, დაბადების დღეები და კორპორატივები სხვა დღეებში", "f3": "ჯავშანი ტელეფონით, ორშაბათი–შაბათი 10:00–20:00", "f4": "4,8 / 5 Google-ის ~600 შეფასებით", "f5": "Impressum-ში არ არის სამართლებრივი ფორმა და რეესტრის ნომერი — ანგარიშგება არ ქვეყნდება, ამიტომ ციფრები მოდელირებულია", "e_m": "შეფასებითი დიაპაზონი", "e_note": "მოდელი: სტუმრები შაბათს × (შესვლა + სასმელი) × 50 შაბათი + კერძო ღონისძიებები. ხარჯები კალიბრირებულია გერმანული დარგობრივი მონაცემებით: საკვების თვითღირებულება ≈32 ცენტი 1 €-ზე, პერსონალი ბრუნვის 30–40%, რესტორნის საშუალო რენტაბელობა 3,3%, საუკეთესოები ≈12,5%. მუქი მონაკვეთი = 0-დან მინიმუმამდე, ღია = მინიმუმიდან მაქსიმუმამდე.", "p_k": "07 · პილოტი", "p_h": "პილოტი 8 შაბათზე", "p_sub": "თქვენი „დიახ“-ის გარეშე არაფერი იცვლება. ყოველი ცვლილება იზომება ევროში თქვენივე საბაზისო დონესთან შედარებით.", "p1w": "კვირა 0", "p1": "სალაროს ექსპორტის, ჯავშნებისა და ბუფეტის წონების მიერთება — ერთი დღე.", "p2w": "კვირები 1–2", "p2": "საბაზისო დონე: ბირთვი მხოლოდ აკვირდება და პროგნოზირებს.", "p3w": "კვირები 3–8", "p3": "ბირთვი გთავაზობთ, თქვენ ამტკიცებთ ყოველ ცვლილებას. ყველაფერი იზომება საბაზისო დონესთან შედარებით.", "p4w": "კვირა 8", "p4": "შედეგი ევროში. თქვენ წყვეტთ, გავაგრძელოთ თუ არა.", "ct_h": "ერთი შეტყობინება — და შაბათს ვიწყებთ.", "ct_sub": "მონაცემები გერმანიაში რჩება. DSGVO თავიდანვე.", "foot": "≈ = შეფასება ღია მონაცემებით: DEHOGA-სა და Destatis-ის დარგობრივი მაჩვენებლები, დაწესებულებების საიტები და შეფასებები, ჩინეთისა და აშშ-ის კომპანიების განცხადებები, სექტემბერი–დეკემბერი 2026. პირველივე კვირიდან იცვლება თქვენი ციფრებით."}};
 
 const TL = [
  {d:"8 Sep 2026",c:"us",s:"US",en:"Meta launches Muse in the US — a personal agent that phones businesses for its user.",de:"Meta startet Muse in den USA — ein persönlicher Agent, der für seinen Nutzer bei Unternehmen anruft.",ru:"Meta запускает Muse в США — личного агента, который сам звонит в заведения за пользователя."},
@@ -668,7 +673,7 @@ const PEERS = [
 const BASE = {foodPct:.32, drinkCogs:.25, eventCogs:.40, staffPct:.15};
 const EFF = {guests:[.03,.06,.10], drinks:[.05,.10,.15], foodPP:[.02,.035,.05], ticket:[1,2.5,4], events:[5,12,25], staffPP:[.005,.01,.015]};
 const INP = [["g",60,400,5,200,""],["p",25,90,1,45,"€"],["d",5,70,1,22,"€"],["s",20,52,1,50,""],["e",0,150,1,30,""],["er",2000,40000,500,10000,"€"],["fx",200000,900000,500,408500,"€"],["cc",0,120000,1000,36000,"€"]];
-let lang="de", scn=0, V={}, ON=[1,1,1,1,1,1];
+let lang="de", scn=2, V={}, ON=[1,1,1,1,1,1];
 INP.forEach(x=>V[x[0]]=x[4]);
 
 function ebitda(v,s,on,withCore){
@@ -703,41 +708,42 @@ function rangeBar(label,min,max,axisMax,fmt,marker){
 
 /* ---------- first fold ---------- */
 const FT={
-de:{fs0:"Pessimistisch",fs1:"Basis",fs2:"Chance",f_k:"Für Viktor · Restaurant Goldfish · Germersheim",f_h1:"Jeden Samstag bleiben [[≈470 €]] Gewinn auf dem Tisch liegen.",
+de:{fs0:"Pessimistisch",fs1:"Mittel",fs2:"Optimistisch",f_k:"Für Viktor · Restaurant Goldfish · Germersheim",f_h1:"Jeden Samstag bleiben [[≈1.900 €]] Gewinn auf dem Tisch liegen.",
  f_c1:"Google: Samstag bis 00:00 — nach Mitternacht gelten Sie als „geschlossen“",f_c2:"Reservierung nur per Telefon 10–20 Uhr — KI-Agenten sehen Sie nicht",f_c3:"Für alle Gäste geöffnet: 1 Abend von 7",
  f_lost:"Entgangen seit 1. Januar (≈, Modell)",f_lostS:"{w} jeden Samstag · {y} pro Jahr",f_eh:"Prinzip des Kerns",
  f_steps:["1 · Sammelt Daten: Kasse, Reservierungen, Buffet, KI-Agenten","2 · Schlägt vor: Preis, Motto, Getränke, Firmenfeiern, Personal","3 · Sie geben frei — mit einem Tippen","4 · Lernt: der nächste Samstag bringt mehr"],
  f_bh:"Gleiches Format: Umsatz ×10, Marge ×2–3",f_bs:"Fogo de Chão (USA): Festpreis pro Gast, Essen ohne Limit — wie bei Ihnen. Der Unterschied: 7 Tage pro Woche, Preise und Daten.",
- f_gh:"Wie viel Sie zusätzlich verdienen — kumuliert",f_g10:"In 10 Jahren",f_grange:"pessimistisches Szenario",
+ f_gh:"Wie viel Sie zusätzlich verdienen — kumuliert",f_g10:"In 10 Jahren",f_grange:"Spanne",
  f_sh:"Wohin jeder Euro fließt — heute und mit Kern",f_cta2:"Mit Ihren Zahlen rechnen ↓",
  f_foot:"≈ Modell aus öffentlichen Daten. Fogo de Chão: Umsatz pro Restaurant 10,1 Mio. $ (12 Monate bis Q3 2022), Restaurantmarge ≈28–32 % (IPO-Unterlagen). Wahrscheinlichkeiten im Rechner unten."},
-ka:{fs0:"პესიმიზმი",fs1:"საბაზისო",fs2:"მაქსიმუმი",f_k:"ვიქტორისთვის · Restaurant Goldfish · Germersheim",f_h1:"ყოველ შაბათს მაგიდაზე რჩება [[≈470 €]] მოგება.",
+ka:{fs0:"პესიმიზმი",fs1:"საშუალო",fs2:"ოპტიმიზმი",f_k:"ვიქტორისთვის · Restaurant Goldfish · Germersheim",f_h1:"ყოველ შაბათს მაგიდაზე რჩება [[≈1 900 €]] მოგება.",
  f_c1:"Google: შაბათი 00:00-მდე — შუაღამის შემდეგ თქვენ „დახურული“ ხართ",f_c2:"ჯავშანი მხოლოდ ტელეფონით 10–20 — AI-აგენტები ვერ გხედავენ",f_c3:"ყველა სტუმრისთვის ღიაა 7-დან 1 საღამო",
  f_lost:"დაკარგულია 1 იანვრიდან (≈, მოდელი)",f_lostS:"{w} ყოველ შაბათს · {y} წელიწადში",f_eh:"ძრავის პრინციპი",
  f_steps:["1 · აგროვებს მონაცემებს: სალარო, ჯავშნები, ბუფეტი, AI-აგენტები","2 · გთავაზობთ: ფასს, თემას, სასმელს, კორპორატივებს, პერსონალს","3 · თქვენ ამტკიცებთ — ერთი შეხებით","4 · სწავლობს: მომდევნო შაბათი უფრო მომგებიანია"],
  f_bh:"იგივე ფორმატი: ბრუნვა ×10, მარჟა ×2–3",f_bs:"Fogo de Chão (აშშ): ფიქსირებული ფასი სტუმარზე და შეუზღუდავი საკვები — როგორც თქვენთან. განსხვავება: კვირაში 7 დღე, ფასები და მონაცემები.",
- f_gh:"რამდენს გამოიმუშავებთ დამატებით — დაგროვებით",f_g10:"10 წელიწადში",f_grange:"პესიმისტური სცენარი",
+ f_gh:"რამდენს გამოიმუშავებთ დამატებით — დაგროვებით",f_g10:"10 წელიწადში",f_grange:"დიაპაზონი",
  f_sh:"სად მიდის ყოველი ევრო — დღეს და ბირთვით",f_cta2:"გამოთვალეთ თქვენი ციფრებით ↓",
  f_foot:"≈ მოდელი ღია მონაცემებით. Fogo de Chão: ბრუნვა ერთ რესტორანზე 10,1 მლნ $ (12 თვე 2022 წლის მე-3 კვარტლამდე), რესტორნის მარჟა ≈28–32% (IPO-ს დოკუმენტები). ალბათობები — ქვემოთ, კალკულატორში."},
-ru:{fs0:"Пессимизм",fs1:"База",fs2:"Максимум",f_k:"Для Виктора · «Золотая рыбка» · Germersheim",f_h1:"Каждую субботу на столе остаётся [[≈€470]] прибыли.",
+ru:{fs0:"Пессимизм",fs1:"Средний",fs2:"Оптимизм",f_k:"Для Виктора · «Золотая рыбка» · Germersheim",f_h1:"Каждую субботу на столе остаётся [[≈€1 900]] прибыли.",
  f_c1:"Google: суббота до 00:00 — после полуночи вы «закрыты»",f_c2:"Бронь только по телефону 10–20 — ИИ-агенты вас не видят",f_c3:"Для всех гостей открыто 1 вечер из 7",
  f_lost:"Упущено с 1 января (≈, модель)",f_lostS:"{w} каждую субботу · {y} в год",f_eh:"Принцип движка",
  f_steps:["1 · Собирает данные: касса, брони, буфет, ИИ-агенты","2 · Предлагает: цену, тему, напитки, корпоративы, персонал","3 · Вы утверждаете — одним касанием","4 · Учится: следующая суббота прибыльнее"],
  f_bh:"Тот же формат: оборот ×10, маржа ×2–3",f_bs:"Fogo de Chão (США): фиксированная цена за гостя и еда без ограничений — как у вас. Разница: 7 дней в неделю, цены и данные.",
- f_gh:"Сколько вы заработаете дополнительно — нарастающим итогом",f_g10:"За 10 лет",f_grange:"пессимистичный сценарий",
+ f_gh:"Сколько вы заработаете дополнительно — нарастающим итогом",f_g10:"За 10 лет",f_grange:"диапазон",
  f_sh:"Куда уходит каждый евро — сегодня и с ядром",f_cta2:"Посчитать на ваших цифрах ↓",
  f_foot:"≈ модель по открытым данным. Fogo de Chão: оборот на ресторан $10,1m за 12 м до 3-го кв. 2022, маржа ресторана ≈28–32% (документы IPO). Вероятности — в калькуляторе ниже."},
-en:{fs0:"Pessimistic",fs1:"Base",fs2:"Upside",f_k:"For Viktor · Restaurant Goldfish · Germersheim",f_h1:"Every Saturday [[≈€470]] of profit is left on the table.",
+en:{fs0:"Pessimistic",fs1:"Middle",fs2:"Optimistic",f_k:"For Viktor · Restaurant Goldfish · Germersheim",f_h1:"Every Saturday [[≈€1,900]] of profit is left on the table.",
  f_c1:"Google: Saturday until 00:00 — after midnight you look ‘closed’",f_c2:"Booking by phone only, 10–20 — AI agents can't see you",f_c3:"Open to all guests 1 evening out of 7",
  f_lost:"Left on the table since 1 January (≈, model)",f_lostS:"{w} every Saturday · {y} per year",f_eh:"How the core works",
  f_steps:["1 · Collects data: till, bookings, buffet, AI agents","2 · Proposes: price, theme, drinks, company parties, staff","3 · You approve — one tap","4 · Learns: next Saturday earns more"],
  f_bh:"Same format: revenue ×10, margin ×2–3",f_bs:"Fogo de Chão (US): fixed price per guest, unlimited food — like yours. The difference: 7 days a week, pricing and data.",
- f_gh:"How much extra you earn — cumulative",f_g10:"In 10 years",f_grange:"pessimistic scenario",
+ f_gh:"How much extra you earn — cumulative",f_g10:"In 10 years",f_grange:"range",
  f_sh:"Where every euro goes — today and with the core",f_cta2:"Run it with your numbers ↓",
  f_foot:"≈ model from public data. Fogo de Chão: revenue per restaurant $10.1m (12 months to Q3 2022), restaurant margin ≈28–32% (IPO filings). Probabilities in the calculator below."}};
 ["de","ka","ru","en"].forEach(l=>Object.assign(T[l],FT[l]));
-const PV={"de": {"navP": "Datenschutz", "f_gtag": "pessimistisches Szenario", "f_sec": "[[Alle Daten bleiben in Ihrem Büro.]] Qwen mit offenen Gewichten läuft lokal auf der Grafikkarte Ihres Rechners — keine Online-Modelle. Datenschutz nach militärischen Protokollen.", "pv_k": "Datenschutz · höchste Priorität", "pv_h": "Ihre Daten verlassen Ihr Büro nie.", "pv_sub": "Der Kern arbeitet mit Qwen — einem Modell mit offenen Gewichten, das direkt auf der Grafikkarte eines Rechners in Ihrem Büro läuft. Keine Online-Modelle, keine Cloud: Preise, Rezepturen, Margen, Gästelisten und interne Berechnungen bleiben innerhalb Ihres Perimeters.", "pv1h": "Qwen, offene Gewichte", "pv1": "Das Modell liegt auf Ihrem Rechner und läuft auf dessen Grafikkarte — nicht bei einem externen Anbieter.", "pv2h": "Keine Online-Modelle", "pv2": "Bewusst ohne Cloud-KI — zum Schutz von Privatsphäre, Geschäftsgeheimnissen und internen Berechnungen.", "pv3h": "Militärische Protokolle", "pv3": "Datenschutz nach militärischen Protokollen. Privatsphäre und Datenschutz haben höchste Priorität.", "pv4h": "Nach außen nur Öffentliches", "pv4": "KI-Agenten der Gäste sehen nur, was ohnehin öffentlich ist: freie Tische und Preise. Alles andere bleibt im Büro."}, "ka": {"navP": "მონაცემთა დაცვა", "f_gtag": "პესიმისტური სცენარი", "f_sec": "[[ყველა მონაცემი რჩება თქვენს ოფისში.]] Qwen ღია წონებით მუშაობს ლოკალურად, თქვენი კომპიუტერის ვიდეობარათზე — არანაირი ონლაინ მოდელი. მონაცემთა დაცვა სამხედრო პროტოკოლებით.", "pv_k": "მონაცემთა დაცვა · უმაღლესი პრიორიტეტი", "pv_h": "თქვენი მონაცემები არასოდეს ტოვებს თქვენს ოფისს.", "pv_sub": "ბირთვი მუშაობს Qwen-ზე — ღია წონების მქონე მოდელზე, რომელიც პირდაპირ თქვენს ოფისში მდგარი კომპიუტერის ვიდეობარათზე ეშვება. არანაირი ონლაინ მოდელი და ღრუბელი: ფასები, რეცეპტები, მარჟა, სტუმრების სიები და შიდა გათვლები რჩება თქვენი პერიმეტრის შიგნით.", "pv1h": "Qwen, ღია წონები", "pv1": "მოდელი ინახება თქვენს კომპიუტერზე და მუშაობს მის ვიდეობარათზე — არა გარე მომწოდებელთან.", "pv2h": "არანაირი ონლაინ მოდელი", "pv2": "განზრახ ღრუბლოვანი AI-ს გარეშე — კონფიდენციალურობის, კომერციული საიდუმლოებისა და შიდა გათვლების დასაცავად.", "pv3h": "სამხედრო პროტოკოლები", "pv3": "მონაცემთა დაცვა სამხედრო პროტოკოლებით. კონფიდენციალურობა და მონაცემთა დაცვა უმაღლესი პრიორიტეტია.", "pv4h": "გარეთ — მხოლოდ საჯარო", "pv4": "სტუმრების AI-აგენტები ხედავენ მხოლოდ იმას, რაც ისედაც საჯაროა: თავისუფალ მაგიდებს და ფასებს. დანარჩენი ოფისში რჩება."}, "ru": {"navP": "Защита данных", "f_gtag": "пессимистичный сценарий", "f_sec": "[[Все данные остаются внутри вашего офиса.]] Qwen с открытыми весами работает локально на видеокарте вашего компьютера — никаких онлайн-моделей. Защита данных по военным протоколам.", "pv_k": "Защита данных · высший приоритет", "pv_h": "Ваши данные никогда не покидают офис.", "pv_sub": "Ядро работает на Qwen — модели с открытыми весами, которая запускается прямо на видеокарте компьютера в вашем офисе. Никаких онлайн-моделей и облака: цены, рецептуры, маржа, списки гостей и внутренние расчёты остаются внутри вашего периметра.", "pv1h": "Qwen, открытые веса", "pv1": "Модель лежит на вашем компьютере и работает на его видеокарте — не у внешнего провайдера.", "pv2h": "Никаких онлайн-моделей", "pv2": "Сознательно без облачного ИИ — ради приватности, коммерческой тайны и внутренних расчётов.", "pv3h": "Военные протоколы", "pv3": "Защита данных по военным протоколам. Приватность и защита данных — высший приоритет.", "pv4h": "Наружу — только публичное", "pv4": "ИИ-агенты гостей видят только то, что и так публично: свободные столы и цены. Всё остальное остаётся в офисе."}, "en": {"navP": "Data protection", "f_gtag": "pessimistic scenario", "f_sec": "[[All data stays inside your office.]] Qwen with open weights runs locally on your computer's graphics card — no online models. Data protection to military-grade protocols.", "pv_k": "Data protection · top priority", "pv_h": "Your data never leaves your office.", "pv_sub": "The core runs on Qwen — an open-weights model that runs directly on the graphics card of a computer in your office. No online models, no cloud: prices, recipes, margins, guest lists and internal calculations stay inside your perimeter.", "pv1h": "Qwen, open weights", "pv1": "The model sits on your computer and runs on its graphics card — not at an outside provider.", "pv2h": "No online models", "pv2": "No cloud AI, by design — to protect privacy, trade secrets and internal calculations.", "pv3h": "Military-grade protocols", "pv3": "Data protection to military-grade protocols. Privacy and data protection are the top priority.", "pv4h": "Only public data goes out", "pv4": "Guests' AI agents see only what is public anyway: free tables and prices. Everything else stays in the office."}};
+const PV={"de": {"navP": "Datenschutz", "f_sec": "[[Alle Daten bleiben in Ihrem Büro.]] Qwen mit offenen Gewichten läuft lokal auf der Grafikkarte Ihres Rechners — keine Online-Modelle. Datenschutz nach militärischen Protokollen.", "pv_k": "Datenschutz · höchste Priorität", "pv_h": "Ihre Daten verlassen Ihr Büro nie.", "pv_sub": "Der Kern arbeitet mit Qwen — einem Modell mit offenen Gewichten, das direkt auf der Grafikkarte eines Rechners in Ihrem Büro läuft. Keine Online-Modelle, keine Cloud: Preise, Rezepturen, Margen, Gästelisten und interne Berechnungen bleiben innerhalb Ihres Perimeters.", "pv1h": "Qwen, offene Gewichte", "pv1": "Das Modell liegt auf Ihrem Rechner und läuft auf dessen Grafikkarte — nicht bei einem externen Anbieter.", "pv2h": "Keine Online-Modelle", "pv2": "Bewusst ohne Cloud-KI — zum Schutz von Privatsphäre, Geschäftsgeheimnissen und internen Berechnungen.", "pv3h": "Militärische Protokolle", "pv3": "Datenschutz nach militärischen Protokollen. Privatsphäre und Datenschutz haben höchste Priorität.", "pv4h": "Nach außen nur Öffentliches", "pv4": "KI-Agenten der Gäste sehen nur, was ohnehin öffentlich ist: freie Tische und Preise. Alles andere bleibt im Büro."}, "ka": {"navP": "მონაცემთა დაცვა", "f_sec": "[[ყველა მონაცემი რჩება თქვენს ოფისში.]] Qwen ღია წონებით მუშაობს ლოკალურად, თქვენი კომპიუტერის ვიდეობარათზე — არანაირი ონლაინ მოდელი. მონაცემთა დაცვა სამხედრო პროტოკოლებით.", "pv_k": "მონაცემთა დაცვა · უმაღლესი პრიორიტეტი", "pv_h": "თქვენი მონაცემები არასოდეს ტოვებს თქვენს ოფისს.", "pv_sub": "ბირთვი მუშაობს Qwen-ზე — ღია წონების მქონე მოდელზე, რომელიც პირდაპირ თქვენს ოფისში მდგარი კომპიუტერის ვიდეობარათზე ეშვება. არანაირი ონლაინ მოდელი და ღრუბელი: ფასები, რეცეპტები, მარჟა, სტუმრების სიები და შიდა გათვლები რჩება თქვენი პერიმეტრის შიგნით.", "pv1h": "Qwen, ღია წონები", "pv1": "მოდელი ინახება თქვენს კომპიუტერზე და მუშაობს მის ვიდეობარათზე — არა გარე მომწოდებელთან.", "pv2h": "არანაირი ონლაინ მოდელი", "pv2": "განზრახ ღრუბლოვანი AI-ს გარეშე — კონფიდენციალურობის, კომერციული საიდუმლოებისა და შიდა გათვლების დასაცავად.", "pv3h": "სამხედრო პროტოკოლები", "pv3": "მონაცემთა დაცვა სამხედრო პროტოკოლებით. კონფიდენციალურობა და მონაცემთა დაცვა უმაღლესი პრიორიტეტია.", "pv4h": "გარეთ — მხოლოდ საჯარო", "pv4": "სტუმრების AI-აგენტები ხედავენ მხოლოდ იმას, რაც ისედაც საჯაროა: თავისუფალ მაგიდებს და ფასებს. დანარჩენი ოფისში რჩება."}, "ru": {"navP": "Защита данных", "f_sec": "[[Все данные остаются внутри вашего офиса.]] Qwen с открытыми весами работает локально на видеокарте вашего компьютера — никаких онлайн-моделей. Защита данных по военным протоколам.", "pv_k": "Защита данных · высший приоритет", "pv_h": "Ваши данные никогда не покидают офис.", "pv_sub": "Ядро работает на Qwen — модели с открытыми весами, которая запускается прямо на видеокарте компьютера в вашем офисе. Никаких онлайн-моделей и облака: цены, рецептуры, маржа, списки гостей и внутренние расчёты остаются внутри вашего периметра.", "pv1h": "Qwen, открытые веса", "pv1": "Модель лежит на вашем компьютере и работает на его видеокарте — не у внешнего провайдера.", "pv2h": "Никаких онлайн-моделей", "pv2": "Сознательно без облачного ИИ — ради приватности, коммерческой тайны и внутренних расчётов.", "pv3h": "Военные протоколы", "pv3": "Защита данных по военным протоколам. Приватность и защита данных — высший приоритет.", "pv4h": "Наружу — только публичное", "pv4": "ИИ-агенты гостей видят только то, что и так публично: свободные столы и цены. Всё остальное остаётся в офисе."}, "en": {"navP": "Data protection", "f_sec": "[[All data stays inside your office.]] Qwen with open weights runs locally on your computer's graphics card — no online models. Data protection to military-grade protocols.", "pv_k": "Data protection · top priority", "pv_h": "Your data never leaves your office.", "pv_sub": "The core runs on Qwen — an open-weights model that runs directly on the graphics card of a computer in your office. No online models, no cloud: prices, recipes, margins, guest lists and internal calculations stay inside your perimeter.", "pv1h": "Qwen, open weights", "pv1": "The model sits on your computer and runs on its graphics card — not at an outside provider.", "pv2h": "No online models", "pv2": "No cloud AI, by design — to protect privacy, trade secrets and internal calculations.", "pv3h": "Military-grade protocols", "pv3": "Data protection to military-grade protocols. Privacy and data protection are the top priority.", "pv4h": "Only public data goes out", "pv4": "Guests' AI agents see only what is public anyway: free tables and prices. Everything else stays in the office."}};
 ["de","ka","ru","en"].forEach(l=>Object.assign(T[l],PV[l]));
+const SN={"de": ["pessimistisches Szenario", "mittleres Szenario", "optimistisches Szenario"], "ka": ["პესიმისტური სცენარი", "საშუალო სცენარი", "ოპტიმისტური სცენარი"], "ru": ["пессимистичный сценарий", "средний сценарий", "оптимистичный сценарий"], "en": ["pessimistic scenario", "middle scenario", "optimistic scenario"]};
 
 const NS="http://www.w3.org/2000/svg";
 const QWK=[200,400,800]; // quick wins per Saturday from week 1
@@ -758,7 +764,7 @@ const r10=x=>Math.round(x/10)*10;
 let foldBuilt=false, satN=1, engStep=-1, g10shown=0;
 
 function renderFold(){ foldBuilt=true; drawGrowth(); updateTickerLabel(); if(engStep>=0) setStep(engStep,true); }
-function updateFold(){ if(!foldBuilt) return; drawGrowth(); skTarget(skWith); updateTickerLabel(); }
+function updateFold(){ if(!foldBuilt) return; setH1(); drawGrowth(); skTarget(skWith); updateTickerLabel(); }
 
 /* ---------- growth chart: log time, linear money ---------- */
 const GH=[[0.25,"3 mo"],[0.5,"6 mo"],[1,"1 yr"],[5,"5 yrs"],[10,"10 yrs"]];
@@ -769,17 +775,20 @@ function drawGrowth(){
  const tok=++gToken, svg=document.getElementById("grow");
  const pw=GL.W-GL.L-GL.R, ph=GL.H-GL.T-GL.B;
  const xt=t=>GL.L+pw*Math.log(t/0.25)/Math.log(40);
- const up=CUM(10,0), step=niceStep(up*1.12), ymax=Math.ceil(up*1.12/step)*step;
+ const up=CUM(10,2), step=niceStep(up*1.12), ymax=Math.ceil(up*1.12/step)*step;
  const yv=v=>GL.T+ph*(1-v/ymax);
  const samp=s=>{const a=[];for(let i=0;i<=90;i++){const t=0.25*Math.pow(40,i/90);a.push([xt(t),yv(CUM(t,s))]);}return a;};
- const pB=samp(scn);
+ const pU=samp(2),pP=samp(0),pB=samp(scn);
  let h=`<defs><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C3DFE0" stop-opacity=".75"/><stop offset="1" stop-color="#C3DFE0" stop-opacity=".2"/></linearGradient>
   <linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B8862B" stop-opacity=".28"/><stop offset="1" stop-color="#B8862B" stop-opacity="0"/></linearGradient></defs>`;
  for(let v=0;v<=ymax+1;v+=step){const y=yv(v);
   h+=`<line x1="${GL.L}" y1="${y}" x2="${GL.L+pw}" y2="${y}" stroke="${v?"#EFEAE0":"#CFC7B8"}" stroke-width="1"/>
    <text x="${GL.L-8}" y="${y+3.5}" text-anchor="end" font-size="10.5" fill="#5B6672">${v?money(v):"0"}</text>`;}
  [2,3,4,6,7,8,9].forEach(t=>h+=`<line x1="${xt(t)}" y1="${GL.T+ph}" x2="${xt(t)}" y2="${GL.T+ph+4}" stroke="#CFC7B8"/>`);
+ h+=`<path d="M${pU.map(p=>p.join(",")).join(" L")} L${pP.slice().reverse().map(p=>p.join(",")).join(" L")} Z" fill="url(#gb)" opacity="0" id="gband"/>`;
  h+=`<path d="M${pB.map(p=>p.join(",")).join(" L")} L${GL.L+pw},${GL.T+ph} L${GL.L},${GL.T+ph} Z" fill="url(#ga)" opacity="0" id="garea"/>`;
+ h+=`<text x="${GL.L+pw-2}" y="${pU[90][1]-6}" text-anchor="end" font-size="10" font-weight="600" fill="#1E6B73" id="gtu" opacity="0">optimistic ${money(CUM(10,2))}</text>
+     <text x="${GL.L+pw-2}" y="${pP[90][1]+14}" text-anchor="end" font-size="10" font-weight="600" fill="#1E6B73" id="gtp" opacity="0">pessimistic ${money(CUM(10,0))}</text>`;
  h+=`<path id="gline" d="M${pB.map(p=>p.join(",")).join(" L")}" fill="none" stroke="#B8862B" stroke-width="3" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>`;
  GH.forEach((g,i)=>{const x=xt(g[0]),v=CUM(g[0],scn),y=yv(v),big=i>=3;
   h+=`<g class="gpt" id="gp${i}" opacity="0"><line x1="${x}" y1="${y}" x2="${x}" y2="${GL.T+ph}" stroke="#B8862B" stroke-dasharray="2 3" stroke-width="1"/>
@@ -793,11 +802,11 @@ function drawGrowth(){
  svg.innerHTML=h;
  // big callout
  const v10=CUM(10,scn); animNum(document.getElementById("g10v"),g10shown,v10,v=>"+"+money(v),1200); g10shown=v10;
- document.getElementById("g10r").textContent=T[lang].f_grange;
+ document.getElementById("g10r").innerHTML=`<b class="sn${scn===2?" opt":""}">${SN[lang][scn]}</b> · ${T[lang].f_grange} ${money(CUM(10,0))} – ${money(CUM(10,2))}`;
  // draw sequence
  const line=document.getElementById("gline"), DUR=1800;
  requestAnimationFrame(()=>{line.style.transition=`stroke-dashoffset ${DUR}ms ease-in-out`;line.style.strokeDashoffset="0";
-  ["garea"].forEach(id=>{const e=document.getElementById(id);e.style.transition="opacity 1s";e.setAttribute("opacity",1);});});
+  ["gband","garea","gtu","gtp"].forEach(id=>{const e=document.getElementById(id);e.style.transition="opacity 1s";e.setAttribute("opacity",(id==="gtu"&&scn===2)||(id==="gtp"&&scn===0)?0:1);});});
  GH.forEach((g,i)=>{const d=DUR*(xt(g[0])-GL.L)/pw;
   setTimeout(()=>{if(tok!==gToken)return;document.getElementById("gp"+i).setAttribute("opacity",1);
    animNum(document.getElementById("gpv"+i),0,CUM(g[0],scn),v=>"+"+money(v),650);},Math.max(120,d));});
@@ -815,8 +824,10 @@ function drawGrowth(){
 }
 
 /* ---------- ticker ---------- */
-function lostVal(){const now=new Date(),y0=new Date(now.getFullYear(),0,1);return steadyD(0)*((now-y0)/(365*864e5));}
-function updateTickerLabel(){const st=steadyD(0);document.getElementById("lostS").textContent=T[lang].f_lostS.replace("{w}","≈"+new Intl.NumberFormat(LOC(),{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(r10(st/52))).replace("{y}","≈"+money(st));}
+function lostVal(){const now=new Date(),y0=new Date(now.getFullYear(),0,1);return steadyD(scn)*((now-y0)/(365*864e5));}
+function setH1(){const el=document.querySelector(".fh1 .hl");if(!el)return;el.textContent="≈"+new Intl.NumberFormat(LOC(),{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(r10(steadyD(scn)/52));
+ let pl=document.querySelector(".fh1 .scnpill");if(!pl){pl=document.createElement("span");pl.className="scnpill";el.parentNode.appendChild(pl);}pl.textContent=SN[lang][scn];pl.classList.toggle("opt",scn===2);}
+function updateTickerLabel(){setH1();const st=steadyD(scn);document.getElementById("lostS").textContent=T[lang].f_lostS.replace("{w}","≈"+new Intl.NumberFormat(LOC(),{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(r10(st/52))).replace("{y}","≈"+money(st));}
 (function ticker(){
  const el=document.getElementById("lostV"), t0=performance.now();
  setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/1800),e=1-Math.pow(1-k,3);el.textContent=fmtCur(lostVal()*e);},50);
@@ -874,7 +885,7 @@ function updateTickerLabel(){const st=steadyD(0);document.getElementById("lostS"
 /* ---------- engine ---------- */
 const EN={cx:230,cy:129,ys:[42,100,158,216]};
 const EIN=[["Till","POS export"],["Bookings","phone · WhatsApp"],["Buffet camera","waste in kg"],["AI agents","Google · ChatGPT · Muse"]];
-const EOUT=[["Price","+€1 per guest"],["Theme & drinks","A/B every Saturday"],["Weekday B2B","company parties"],["Staff plan","by forecast"]];
+const EOUT=[["Price","+€1–4 per guest"],["Theme & drinks","A/B every Saturday"],["Weekday B2B","company parties"],["Staff plan","by forecast"]];
 (function buildEngine(){
  const {cx,cy,ys}=EN; let h=`<defs>
   <marker id="mt" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1E6B73"/></marker>
@@ -1034,7 +1045,8 @@ function calc(){
  document.getElementById("out").innerHTML=cells.map(c=>`<div class="o"><div class="l">${c[0]}</div><div class="v">${c[1]}</div><div class="b">${c[2]}</div></div>`).join("");
  const lo=Math.max(0,Math.min(res[0].EB,res[2].EB)), hi=Math.max(res[0].EB,res[2].EB);
  const axis=Math.max(hi*1.15,base.EB*1.2,1);
- document.getElementById("prob").textContent=t.prob[0];
+ document.getElementById("rangeE").innerHTML=rangeBar(t.rangeLbl,lo,hi,axis,money,Math.max(0,base.EB));
+ document.getElementById("prob").textContent=t.prob[scn];
  const names=["Agent-ready booking","Saturday optimiser","Buffet forecast","Dynamic prices","B2B weekday agent","Command post"];
  const contrib=names.map((n,i)=>{const on=[0,0,0,0,0,0];on[i]=1;return {n,v:ebitda(V,scn,on,false).EB-base.EB,act:ON[i]};});
  const mx=Math.max(...contrib.map(c=>Math.abs(c.v)),1);
