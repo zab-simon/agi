@@ -8,7 +8,11 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:title" content="Restaurant Goldfish: bis zu ≈3.960 € mehr Gewinn pro Samstag">
-<meta property="og:description" content="Vier Geschenke für diesen Samstag und ein selbstlernender Gewinn-Kern, den Restaurants in der EU noch nicht haben.">
+<meta property="og:description" content="Data-Science-Modell zur Verdopplung der Marge. Alle Daten bleiben in Ihrem Büro.">
+<meta property="og:image" content="https://viktor-goldfish.vercel.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
@@ -805,7 +809,7 @@ function drawGrowth(){
  document.getElementById("g10r").innerHTML=`<b class="sn${scn===2?" opt":""}">${SN[lang][scn]}</b> · ${T[lang].f_grange} ${money(CUM(10,0))} – ${money(CUM(10,2))}`;
  // draw sequence
  const line=document.getElementById("gline"), DUR=1800;
- requestAnimationFrame(()=>{line.style.transition=`stroke-dashoffset ${DUR}ms ease-in-out`;line.style.strokeDashoffset="0";
+ requestAnimationFrame(()=>{void line.getBoundingClientRect();line.style.transition=`stroke-dashoffset ${DUR}ms ease-in-out`;line.style.strokeDashoffset="0";
   ["gband","garea","gtu","gtp"].forEach(id=>{const e=document.getElementById(id);e.style.transition="opacity 1s";e.setAttribute("opacity",(id==="gtu"&&scn===2)||(id==="gtp"&&scn===0)?0:1);});});
  GH.forEach((g,i)=>{const d=DUR*(xt(g[0])-GL.L)/pw;
   setTimeout(()=>{if(tok!==gToken)return;document.getElementById("gp"+i).setAttribute("opacity",1);
