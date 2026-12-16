@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGI Labs Deck nn</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f5f4f0;--s:#fff;--b:#e0e0e0;--a:#E84B14;--t:#0a0a0a;--m:#888;--d:#ccc}
+body{background:var(--bg);color:var(--t);font-family:'Courier New',monospace;padding:32px 24px 60px}
+header{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:3px solid var(--t);padding-bottom:16px;margin-bottom:8px}
+.logo{font-size:22px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+.tagline{font-size:10px;color:var(--m);letter-spacing:2px;text-transform:uppercase;margin-top:2px}
+.badge{font-size:10px;letter-spacing:2px;color:var(--a);border:2px solid var(--a);padding:4px 12px;text-transform:uppercase;font-weight:700}
+.sec{font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--m);margin:20px 0 12px;text-align:center;font-weight:700}
+.c{background:var(--s);border:1px solid var(--b);padding:18px 16px;position:relative;transition:border-color .2s}
+.c:hover{border-color:var(--a)}
+.c::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--a);opacity:0;transition:opacity .2s}
+.c:hover::before{opacity:1}
+.lbl{font-size:9px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--a);margin-bottom:12px;display:flex;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--b)}
+.lbl .n{font-size:8px;color:var(--t);border:1px solid var(--t);width:18px;height:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+ul{list-style:none}
+ul li{font-size:11px;color:#333;padding:5px 0;border-bottom:1px solid #f0f0f0;line-height:1.5;display:flex;gap:8px}
+ul li:last-child{border-bottom:none}
+ul li::before{content:'›';color:var(--a);flex-shrink:0;font-size:14px;margin-top:-1px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:10px;padding:3px 10px;border:1px solid var(--d);color:#555}
+.chip.a{border-color:var(--a);color:var(--a);font-weight:700}
+.mbar{display:flex;gap:2px;margin-top:20px}
+.mb{flex:1;background:var(--s);border:1px solid var(--b);border-top:3px solid var(--a);padding:14px 12px;text-align:center}
+.mb .v{font-size:18px;font-weight:900;color:var(--t);display:block}
+.mb .l{font-size:9px;color:var(--m);letter-spacing:1px;text-transform:uppercase;margin-top:4px;display:block}
+.chart{background:var(--s);border:1px solid var(--b);border-top:3px solid var(--t);padding:20px;margin-top:20px}
+.ctitle{font-size:9px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--t);margin-bottom:16px}
+footer{margin-top:24px;border-top:2px solid var(--t);padding-top:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+footer a{font-size:9px;color:var(--m);text-decoration:none}
+footer a:hover{color:var(--a)}
+</style>
+</head>
+<body>
+<p style="color:#E00000;font-weight:bold;margin:12px 24px;">Here are our competitors. Anthropic, OpenAI, Qwen, Mistral, Aleph Alpha. Вот как мы их убьем. X.</p>
+
+<header>
+  <div><div class="logo">AGI Labs</div><div class="tagline">KIT-based R&D · Sovereign AI Core</div></div>
+  <div class="badge">Lean Canvas · 2026 · LIGHT</div>
+</header>
+<!-- DATA VALUE -->
+<div class="sec" style="margin-top:14px">Economic Value of Data &middot; Scale of the Global Market</div>
+<div style="display:flex;gap:2px"><div class="mb" style="border-top:3px solid var(--t)"><span class="v">&gt;&euro;1T</span><span class="l">Germany</span></div><div class="mb" style="border-top:3px solid var(--a)"><span class="v">&gt;&euro;4T</span><span class="l">European Union</span></div><div class="mb" style="border-top:3px solid #22c55e"><span class="v">&gt;$5T</span><span class="l">World &middot; scales with global market &rarr; $80T</span></div></div>
+<!-- DATA SOVEREIGNTY -->
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;margin-top:2px"><div class="c"><div class="lbl"><span class="n">!</span>Why Citizens Aren&rsquo;t Beneficiaries Yet</div><ul><li>Citizens cannot be beneficiaries of this data today</li><li>Perimeters are not isolated or protected &mdash; neither from the outside nor from the inside</li></ul></div><div class="c" style="border-top:3px solid var(--a)"><div class="lbl"><span class="n">&#10003;</span>How We Solve It</div><ul><li>We close the perimeter &mdash; including with our own models</li><li>A core strategic priority: protecting our technologies and protecting data, our own included</li></ul></div><div class="c"><div class="lbl"><span class="n">&#9733;</span>Talent</div><ul><li>We hire former information-intelligence officers</li><li>From Israel and the USA</li></ul></div></div>
+
+<div class="sec">Business Model Canvas</div>
+<div style="display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:auto auto auto;gap:2px">
+  <div class="c" style="grid-column:1;grid-row:1/3"><div class="lbl"><span class="n">01</span>Problem</div><ul><li>Model degradation — quality collapses without retraining</li><li>Training cost explosion — GPU, data, labeling spiral</li><li>EU dependency — no sovereign AI core control</li><li>Inference inefficiency — margin collapse at scale</li><li>Vendor lock-in — US/China own the stack</li></ul><div style="margin-top:14px"><div class="lbl" style="margin-bottom:8px"><span class="n">↓</span>Alternatives</div><ul><li>OpenAI/Anthropic — US-controlled</li><li>Aleph Alpha — EU, limited scale</li><li>Mistral — no sovereign infra</li></ul></div></div>
+  <div class="c" style="grid-column:2;grid-row:1"><div class="lbl"><span class="n">02</span>Solution</div><ul><li>CTM — self-learning orchestration</li><li>Multi-agent correction — no full retrain</li><li>AGI — byte-level, 137M params, non-transformer</li><li>Self-supervised feedback loops</li><li>Modular replaceable core layers</li></ul></div>
+  <div class="c" style="grid-column:3;grid-row:1/3"><div class="lbl"><span class="n">03</span>Unique Value Proposition</div><div style="font-size:14px;font-weight:900;line-height:1.4;color:var(--t);margin-bottom:10px">From static models → self-improving sovereign AI systems.</div><div style="font-size:10px;font-weight:800;color:var(--a);letter-spacing:2px;text-transform:uppercase;padding:8px 10px;border:2px solid var(--a);margin-bottom:12px;text-align:center">✦ Own · Made in Germany · Model Core ✦</div><div style="display:flex;flex-direction:column;gap:6px"><div style="border-left:3px solid var(--a);padding-left:10px"><span style="font-size:20px;font-weight:900;color:var(--a)">↓10x</span><span style="font-size:9px;color:var(--m);text-transform:uppercase;letter-spacing:1px;margin-left:6px">Training Cost</span></div><div style="border-left:3px solid var(--a);padding-left:10px"><span style="font-size:20px;font-weight:900;color:var(--a)">↓2–10x</span><span style="font-size:9px;color:var(--m);text-transform:uppercase;letter-spacing:1px;margin-left:6px">Inference</span></div><div style="border-left:3px solid var(--a);padding-left:10px"><span style="font-size:20px;font-weight:900;color:var(--a)">100%</span><span style="font-size:9px;color:var(--m);text-transform:uppercase;letter-spacing:1px;margin-left:6px">EU Sovereignty</span></div><div style="border-left:3px solid var(--a);padding-left:10px"><span style="font-size:20px;font-weight:900;color:var(--a)">+20</span><span style="font-size:9px;color:var(--m);text-transform:uppercase;letter-spacing:1px;margin-left:6px">Advisors</span></div></div></div>
+  <div class="c" style="grid-column:4;grid-row:1"><div class="lbl"><span class="n">04</span>Unfair Advantage</div><ul><li>Architecture-first — not brute force scaling</li><li>EU sovereignty narrative — political tailwind</li><li>AGI NiAH PASSED at 64k context</li><li>KIT ecosystem + Karlsruhe OB network</li><li>SPRIND non-dilutive funding track</li></ul></div>
+  <div class="c" style="grid-column:5;grid-row:1/3"><div class="lbl"><span class="n">05</span>Segments</div><ul><li>EU Governments — sovereign AI mandate</li><li>Defense/CyberSec — highest ticket</li><li>Large enterprises — ERP-heavy</li><li>City/State simulation buyers</li><li>Research (KIT, Helmholtz)</li></ul><div style="margin-top:14px"><div class="lbl" style="margin-bottom:6px;font-size:8px"><span class="n">→</span>Early</div><ul><li>EU Gov AI procurement</li><li>CyberSec decision makers</li></ul></div></div>
+  <div class="c" style="grid-column:2;grid-row:2"><div class="lbl"><span class="n">06</span>Key Metrics</div><ul><li>Cost per inference (↓2–10x)</li><li>Cost per training cycle (↓5–20x)</li><li>Self-learning improvement rate %</li><li>Error reduction % — CTM</li><li>GPU cluster milestone (750+)</li></ul></div>
+  <div class="c" style="grid-column:4;grid-row:2"><div class="lbl"><span class="n">07</span>Channels</div><ul><li>Direct gov — Karlsruhe → Berlin → Brussels</li><li>SPRIND / Helmholtz / KIT</li><li>Strategic sovereign fund partners</li><li>Closed pilot deployments</li><li>LinkedIn · X · Telegram</li></ul></div>
+  <div class="c" style="grid-column:1/4;grid-row:3;background:#fafafa"><div class="lbl"><span class="n">08</span>Cost Structure</div><div class="chips"><span class="chip a">GPU Clusters H100/H800</span><span class="chip a">Core Research Team</span><span class="chip">Data Pipelines</span><span class="chip">Infra + Security</span><span class="chip">KIT H800 (July 2026)</span><span class="chip">Advisory + Legal</span></div></div>
+  <div class="c" style="grid-column:4/6;grid-row:3;background:#fafafa"><div class="lbl"><span class="n">09</span>Revenue Streams</div><div class="chips"><span class="chip a">Core API (usage-based)</span><span class="chip a">Sovereign Deployments</span><span class="chip">CustGPT SaaS</span><span class="chip">Gov Contracts</span></div></div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:2px">
+  <div class="c"><div class="lbl"><span class="n">10</span>Key Activities</div><ul><li>AGI R&D (non-transformer)</li><li>CTM self-learning loop</li><li>NiAH testing 64k+</li><li>SPRIND submission May 29</li><li>KIT H800 onboarding July 2026</li></ul></div>
+  <div class="c"><div class="lbl"><span class="n">11</span>Key Resources</div><ul><li>AGI 137M params, vocab 256</li><li>Anti-Degradation, KG, VAK, DeepSleep</li><li>KIT ecosystem + talent</li><li>20+ Global Advisory Board</li><li>KIT H800 cluster July 2026</li></ul></div>
+  <div class="c"><div class="lbl"><span class="n">12</span>Key Partners</div><ul><li>KIT — research base + cluster</li><li>Helmholtz — validation</li><li>SPRIND — non-dilutive funding</li><li>CyberForum Karlsruhe</li><li>Technion / TAU</li></ul></div>
+  <div class="c"><div class="lbl"><span class="n">13</span>Early Adopters</div><ul><li>EU Gov AI procurement teams</li><li>German defense/CyberSec</li><li>KIT spin-off ecosystem</li><li>City/State digital twin buyers</li></ul></div>
+</div>
+
+
+<!-- FUTURE MARGIN ENGINE -->
+<div class="c" style="margin-top:20px;border-top:3px solid var(--a)"><div class="lbl"><span class="n">&rarr;</span>Future-Margin Engine</div><div style="font-size:12px;font-weight:800;line-height:1.5;color:var(--t)">We built an engine and model that predicts not where the margin <em>is</em>, but where the margin <strong style="color:var(--a)">will be</strong>.</div><div style="font-size:11px;color:#333;margin-top:8px;line-height:1.6">One near-term future-margin point we see: building the brains for robots and autonomous cars &mdash; and for autonomous organization.</div></div>
+
+<!-- PRODUCT LINES -->
+<div class="sec" style="margin-top:32px;border-top:1px solid var(--b);padding-top:20px">Product Lines &middot; One Sovereign Core, Multiple Fronts</div>
+<div class="c" style="margin-bottom:2px;border-top:3px solid var(--a)">
+  <div style="font-size:13px;font-weight:900;line-height:1.5;color:var(--t)">Built from scratch, from zero &mdash; the only way to see the blind spots, own the full stack, stay sovereign.</div>
+  <div style="font-size:10px;color:var(--m);margin-top:6px;line-height:1.6">One core. The line with the strongest <strong style="color:var(--a)">strategic</strong> (not tactical) potential is selected from client reaction and live business cases. First MVP far sooner than the 5-year horizon.</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px">
+  <div class="c"><div class="lbl"><span class="n">01</span>Sovereign Core &mdash; AGI</div><ul><li>Own byte-level, non-transformer architecture (working name AGI)</li><li>Self-improving core &mdash; CTM anti-degradation</li><li>Deployable inside any isolated perimeter</li></ul></div>
+  <div class="c"><div class="lbl"><span class="n">02</span>Perimeter Defense</div><ul><li>Mythos-class alternative &mdash; simulate &amp; attack the perimeter to find the deep path</li><li>XM Cyber-class alternative &mdash; real-time log analysis, instant response, day &amp; night</li><li>Isolated, deployed inside each perimeter &mdash; built from scratch, not reverse-engineered</li></ul></div>
+  <div class="c"><div class="lbl"><span class="n">03</span>Supply-Chain Foresight</div><ul><li>Palantir Foundry-class tool for supply chains</li><li>Predict and prevent chain breaks</li><li>Keep German factories running &mdash; no standstill</li></ul></div>
+  <div class="c"><div class="lbl"><span class="n">04</span>Second Brain</div><ul><li>Backup &ldquo;pocket&rdquo; brain for a whole company, not one person</li><li>ERP rethought from the ground up</li><li>Institutional memory + reasoning on tap</li></ul></div>
+  <div class="c"><div class="lbl"><span class="n">05</span>Embodied Core</div><ul><li>Potential line, &asymp;5y &mdash; first MVP much sooner</li><li>Brains for robots</li><li>Autopilot for cars</li></ul></div>
+  <div class="c" style="background:#fafafa"><div class="lbl"><span class="n">&rarr;</span>Line Selection</div><ul><li>All lines share one core</li><li>Chosen by strategic potential, not tactical wins</li><li>Signal: client reaction + business cases</li></ul></div>
+</div>
+
+<!-- ORCHESTRATION FROM DAY 1 -->
+<div class="sec" style="margin-top:32px;border-top:1px solid var(--b);padding-top:20px">Orchestration from Day 1</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px">
+  <div class="c" style="border-top:3px solid var(--a)"><div class="lbl"><span class="n">A</span>Agent-Emulated from Day 1</div><ul><li>Everything emulated by agents and model orchestration from day one</li><li>Linguistic + non-linguistic models, measured in numbers</li><li>Orchestration as the operating layer, not an add-on</li></ul></div>
+  <div class="c" style="border-top:3px solid var(--t)"><div class="lbl"><span class="n">B</span>Right Model, Right Hardware</div><ul><li>Classic models on commodity compute</li><li>Linguistic models on curated, high-quality datasets</li><li>Dataset science from Google DeepMind + Anthropic</li></ul></div>
+  <div class="c" style="border-top:3px solid #22c55e"><div class="lbl"><span class="n">C</span>Clean Data &rarr; Cheap Compute</div><ul><li>Dataset cleanliness &rarr; small-hardware inference</li><li>Low token spend &mdash; own tuned models</li><li>Margin + resilience built into the stack</li></ul></div>
+</div>
+
+<!-- COMPUTE STRATEGY -->
+<div class="sec" style="margin-top:32px;border-top:1px solid var(--b);padding-top:20px">Compute Strategy &middot; Target</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:2px">
+  <div class="c"><div class="lbl"><span class="n">I</span>GPU Access &mdash; Target</div><ul><li>Nvidia GPU at Amazon-class pricing</li><li>Priority speed &mdash; first in line</li><li>Target, not yet secured</li></ul></div>
+  <div class="c"><div class="lbl"><span class="n">II</span>Planned Partnerships</div><ul><li>Nvidia &mdash; GPU at scale and priority speed</li><li>Amazon &mdash; cloud and pricing benchmark</li><li>Status: planned, to be concluded</li></ul></div>
+</div>
+
+<!-- TEAM & BOARD -->
+<div class="sec" style="margin-top:32px;border-top:1px solid var(--b);padding-top:20px">Team &amp; Advisory Board</div>
+<div class="c"><div class="lbl"><span class="n">&#9733;</span>Core Team</div><div style="display:flex;gap:14px;padding:10px 0;border-bottom:1px solid #f0f0f0"><div><div style="font-size:10px;color:var(--a);text-transform:uppercase;letter-spacing:1px;font-weight:700">Founder &amp; CEO</div><div style="font-size:10px;color:var(--m);line-height:1.5">20Y vision. 50+ decision-maker conversations in 12 months (Bundestag, federal/state/city). SPRIND roadshows Z&uuml;rich + Amsterdam. KIT ecosystem.</div></div></div><div style="display:flex;gap:14px;padding:10px 0;border-bottom:1px solid #f0f0f0"><div><div style="font-size:10px;color:var(--a);text-transform:uppercase;letter-spacing:1px;font-weight:700">CTO</div><div style="font-size:10px;color:var(--m);line-height:1.5">Lead architecture engineering of the sovereign core (AGI): byte-native, non-transformer, 137M params, vocab 256. NiAH 100% at 64k, cold start, consumer GPU.</div></div></div><div style="display:flex;gap:14px;padding:10px 0;border-bottom:1px solid #f0f0f0"><div><div style="font-size:10px;color:var(--a);text-transform:uppercase;letter-spacing:1px;font-weight:700">AI Architect</div><div style="font-size:10px;color:var(--m);line-height:1.5">Toyota (Stuttgart), 12+ years. KI, solution architecture, rapid prototyping. HFT Stuttgart graduate. Multi-agent orchestration, self-supervised loops.</div></div></div><div style="display:flex;gap:14px;padding:10px 0;border-bottom:1px solid #f0f0f0"><div><div style="font-size:10px;color:var(--a);text-transform:uppercase;letter-spacing:1px;font-weight:700">ML / GPU Engineer</div><div style="font-size:10px;color:var(--m);line-height:1.5">KIT PostDoc (Anthropomatics &amp; Robotics). M.Sc. Peking University. SAP &mdash; computational nuclear physics, HPC, GPU computing. Direct KIT infrastructure bridge.</div></div></div><div style="display:flex;gap:14px;padding:10px 0;border-bottom:1px solid #f0f0f0"><div><div style="font-size:10px;color:var(--a);text-transform:uppercase;letter-spacing:1px;font-weight:700">Enterprise Partnerships</div><div style="font-size:10px;color:var(--m);line-height:1.5">Preferred Supplier at Santander Bank &mdash; won procurement vs. Accenture. Active clients: Santander, ING, Finanzinformatik, Gothaer. Anthropic partnership in progress.</div></div></div><div style="display:flex;gap:14px;padding:10px 0;border-bottom:1px solid #f0f0f0"><div><div style="font-size:10px;color:var(--a);text-transform:uppercase;letter-spacing:1px;font-weight:700">Sales &amp; BizDev</div><div style="font-size:10px;color:var(--m);line-height:1.5">Built and ran an international business; operated a compact logistics center. Worked intensively and successfully with Metro, Kaufland and Lidl. Deep sales &amp; procurement expertise; builds structures resilient against competitors; very strong negotiator.</div></div></div><div style="display:flex;gap:14px;padding:10px 0"><div><div style="font-size:10px;color:var(--a);text-transform:uppercase;letter-spacing:1px;font-weight:700">Marketing &middot; B2B Sales Executive &middot; HyperScale</div><div style="font-size:10px;color:var(--m);line-height:1.5">20+ years international sales, marketing and business development in luxury and retail. Montblanc Regional Director CIS &amp; CEE (8y): 14 distributors, 26 boutiques, 131 points of sale, 18 direct reports. Thomas Sabo International Director (ME / Europe / Turkey / Russia / CIS). Wortmann (Tamaris, S.Oliver). CEO Around You International; CEO &amp; Founder Luxusbuy. TU Dortmund.</div></div></div></div>
+<div class="sec" style="margin-top:20px">Advisory Board &mdash; Selected</div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px"><div class="c" style="border-top:3px solid var(--a);grid-column:1/-1"><div style="display:flex;gap:14px;align-items:flex-start"><div style="flex:1"><div style="font-weight:900;font-size:14px"><span style="font-size:10px;color:var(--a);text-transform:uppercase;letter-spacing:1px;font-weight:700">&middot; Advisory Board</span></div><ul style="margin-top:6px"><li>Took part in a ~$2B private sale; served at C-level of a multi-billion corporation</li><li>Managed a ~$150m fund</li><li>Built a blockchain payment system, regulated in 20 countries &mdash; FCA (UK), BaFin (Germany), FINMA (Switzerland), SEC (USA)</li><li>Compliance officer and legal expert &mdash; compliance studies in St. Gallen, law at a university in Frankfurt</li><li>Network at the level of Christine Lagarde &mdash; a few hundred people at that level</li><li>Founder of the F20 Foundation (~2010) &mdash; intended as the framework between global government and business</li><li>Now building his US network; short course at Harvard (upcoming)</li><li>Based in the USA; part-time in Switzerland; previously Dubai</li></ul></div></div></div><div class="c" style="border-top:3px solid var(--a)"><ul style="margin-top:6px"><li>Co-founder of Qdrant &mdash; vector-search libraries, ~8% of the global market (2026)</li><li>Introduced personally by the CTO of Microsoft</li><li>External advisor &mdash; not part of the core team</li></ul></div><div class="c" style="border-top:3px solid var(--a)"><ul style="margin-top:6px"><li>Ex-Fidelity portfolio manager &mdash; managed $2B</li><li>Ex-Harvard. Houston, TX (prev. Boston &amp; New York)</li></ul></div><div class="c" style="border-top:3px solid var(--b)"><ul style="margin-top:6px"><li>UBS</li></ul></div><div class="c" style="border-top:3px solid var(--b)"><ul style="margin-top:6px"><li>Tech Lead at Google (San Francisco / CA)</li></ul></div><div class="c" style="border-top:3px solid var(--b)"><ul style="margin-top:6px"><li>SAB &mdash; HSBC group</li><li>Ex-SberTech</li></ul></div><div class="c" style="border-top:3px solid var(--b)"><ul style="margin-top:6px"><li>IT lead at MTS Bank</li><li>Cybersecurity &mdash; deep expertise</li></ul></div><div class="c" style="border-top:3px solid var(--b)"><ul style="margin-top:6px"><li>Google DeepMind / Gemini (Berlin)</li></ul></div></div>
+
+<!-- VALUATION CHART -->
+<div class="chart" style="margin-top:20px">
+  <div class="ctitle">Valuation Projection — 3 Scenarios (B$) · Log Scale</div>
+  <div style="display:flex;gap:20px;align-items:flex-start">
+    <div style="flex:1">
+      <svg viewBox="0 0 700 260" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg">
+        <line x1="64" y1="28" x2="684" y2="28" stroke="#e0e0e0" stroke-width="1"/><line x1="64" y1="62" x2="684" y2="62" stroke="#e0e0e0" stroke-width="1"/><line x1="64" y1="103" x2="684" y2="103" stroke="#e0e0e0" stroke-width="1"/><line x1="64" y1="145" x2="684" y2="145" stroke="#e0e0e0" stroke-width="1"/><line x1="64" y1="186" x2="684" y2="186" stroke="#e0e0e0" stroke-width="1"/><line x1="64" y1="199" x2="684" y2="199" stroke="#e0e0e0" stroke-width="1" stroke-dasharray="2,4"/><line x1="64" y1="228" x2="684" y2="228" stroke="#ccc" stroke-width="1"/>
+        <text x="60" y="32" text-anchor="end" fill="#999" font-size="9" font-family="monospace">$650B</text><text x="60" y="66" text-anchor="end" fill="#999" font-size="9" font-family="monospace">$100B</text><text x="60" y="107" text-anchor="end" fill="#999" font-size="9" font-family="monospace">$10B</text><text x="60" y="149" text-anchor="end" fill="#999" font-size="9" font-family="monospace">$1B</text><text x="60" y="190" text-anchor="end" fill="#999" font-size="9" font-family="monospace">$0.1B</text><text x="60" y="203" text-anchor="end" fill="#E84B14" font-size="9" font-family="monospace" font-weight="bold">$0.05B</text>
+        <text x="100" y="244" text-anchor="middle" fill="#999" font-size="9" font-family="monospace">2026</text><text x="300" y="244" text-anchor="middle" fill="#999" font-size="9" font-family="monospace">2030</text><text x="500" y="244" text-anchor="middle" fill="#999" font-size="9" font-family="monospace">2040</text><text x="660" y="244" text-anchor="middle" fill="#999" font-size="9" font-family="monospace">2046</text>
+        <polyline points="100,199 300,81 500,49 660,28" fill="none" stroke="#22c55e" stroke-width="3"/><circle cx="100" cy="199" r="6" fill="#22c55e"/><circle cx="300" cy="81" r="5" fill="#22c55e"/><circle cx="500" cy="49" r="5" fill="#22c55e"/><circle cx="660" cy="28" r="5" fill="#22c55e"/><text x="668" y="24" fill="#22c55e" font-size="9" font-family="monospace" font-weight="bold">$650B</text>
+        <polyline points="100,199 300,103 500,78 660,62" fill="none" stroke="#f59e0b" stroke-width="3"/><circle cx="100" cy="199" r="6" fill="#f59e0b"/><circle cx="300" cy="103" r="5" fill="#f59e0b"/><circle cx="500" cy="78" r="5" fill="#f59e0b"/><circle cx="660" cy="62" r="5" fill="#f59e0b"/><text x="668" y="58" fill="#f59e0b" font-size="9" font-family="monospace" font-weight="bold">$100B</text>
+        <polyline points="100,199 300,141 500,122 660,114" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="6,3"/><circle cx="100" cy="199" r="5" fill="#ef4444"/><circle cx="300" cy="141" r="4" fill="#ef4444"/><circle cx="500" cy="122" r="4" fill="#ef4444"/><circle cx="660" cy="114" r="4" fill="#ef4444"/><text x="668" y="118" fill="#ef4444" font-size="9" font-family="monospace">$5.5B</text>
+        <circle cx="100" cy="199" r="11" fill="none" stroke="#0a0a0a" stroke-width="1.5" opacity="0.25"/><line x1="100" y1="28" x2="100" y2="199" stroke="#ccc" stroke-width="1" stroke-dasharray="3,3"/><text x="106" y="175" fill="#999" font-size="8" font-family="monospace">TODAY</text><text x="106" y="185" fill="#E84B14" font-size="9" font-family="monospace" font-weight="bold">~€10M</text>
+        <line x1="64" y1="28" x2="64" y2="228" stroke="#ccc" stroke-width="1"/><line x1="64" y1="228" x2="684" y2="228" stroke="#ccc" stroke-width="1"/>
+      </svg>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;min-width:140px">
+      <div style="display:flex;align-items:center;gap:8px;font-size:10px;color:#555"><span style="display:inline-block;width:20px;height:3px;background:#22c55e"></span>Aggressive</div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:10px;color:#555"><span style="display:inline-block;width:20px;height:3px;background:#f59e0b"></span>Base Case</div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:10px;color:#555"><span style="display:inline-block;width:20px;height:3px;background:#ef4444"></span>Conservative</div>
+      <div style="margin-top:12px;padding:12px;border-left:3px solid var(--t);background:#fafafa">
+        <div style="font-size:9px;color:var(--t);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;font-weight:700">Key Driver</div>
+        <div style="font-size:10px;color:#333;line-height:1.6">Own core →<br><span style="color:var(--a);font-size:16px;font-weight:900">+10–100x</span><br>valuation multiplier</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SPRIND PARADIGM -->
+<div class="sec" style="margin-top:32px;border-top:1px solid var(--b);padding-top:20px">SPRIND · Germany Data Sovereignty</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;margin-bottom:2px">
+  <div class="c" style="border-top:3px solid var(--a)"><div class="lbl"><span class="n">I</span>AGI Institute @ KIT</div><div style="padding:10px;background:#fff8f6;border-left:3px solid var(--a);margin-bottom:10px"><div style="font-size:22px;font-weight:900;color:var(--a)">10M+</div><div style="font-size:9px;color:var(--m);text-transform:uppercase">Citizens — AGI beneficiaries</div></div><ul><li>AGI Institute at KIT — education + deployment</li><li>Train 10M+ people to benefit from AGI</li><li>KIT as sovereign AI hub for Germany</li></ul></div>
+  <div class="c" style="border-top:3px solid var(--t)"><div class="lbl"><span class="n">II</span>Protected Perimeter</div><div style="padding:10px;background:#f5f5f5;border-left:3px solid var(--t);margin-bottom:10px"><div style="font-size:22px;font-weight:900;color:var(--t)">100%</div><div style="font-size:9px;color:var(--m);text-transform:uppercase">Data perimeter protection</div></div><ul><li>Pentagon/military isolation model</li><li>German-built NNs inside protected zones</li><li>Citizens = beneficiaries of their own data</li></ul></div>
+  <div class="c" style="border-top:3px solid #22c55e"><div class="lbl"><span class="n">III</span>Germany Data Value</div><div style="padding:10px;background:#f0fff4;border-left:3px solid #22c55e;margin-bottom:10px"><div style="font-size:22px;font-weight:900;color:#16a34a">€15T → €150T</div><div style="font-size:9px;color:var(--m);text-transform:uppercase">20–50 year horizon · ×75</div></div><ul><li>Today raw data: €2–5T</li><li>After digitization: €8–20T</li><li>After AI training: €30–70T</li><li>After Robots + Cores: €80–150T</li></ul></div>
+</div>
+
+<!-- DATA VALUE CHART -->
+<div class="chart" style="margin-top:2px">
+  <div class="ctitle">Germany Data Value Growth (€T) — 3 Scenarios</div>
+  <div style="display:grid;grid-template-columns:1fr 180px;gap:20px;align-items:start">
+    <svg viewBox="0 0 700 280" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg">
+      <line x1="64" y1="28" x2="684" y2="28" stroke="#e0e0e0" stroke-width="1"/><line x1="64" y1="90" x2="684" y2="90" stroke="#e0e0e0" stroke-width="1"/><line x1="64" y1="153" x2="684" y2="153" stroke="#e0e0e0" stroke-width="1"/><line x1="64" y1="214" x2="684" y2="214" stroke="#e0e0e0" stroke-width="1"/><line x1="64" y1="244" x2="684" y2="244" stroke="#ccc" stroke-width="1"/>
+      <text x="60" y="32" text-anchor="end" fill="#999" font-size="9" font-family="monospace">€150T</text><text x="60" y="94" text-anchor="end" fill="#999" font-size="9" font-family="monospace">€112T</text><text x="60" y="157" text-anchor="end" fill="#999" font-size="9" font-family="monospace">€75T</text><text x="60" y="218" text-anchor="end" fill="#999" font-size="9" font-family="monospace">€37T</text>
+      <text x="64" y="260" text-anchor="middle" fill="#999" font-size="8" font-family="monospace">2026</text><text x="154" y="260" text-anchor="middle" fill="#999" font-size="8" font-family="monospace">2035</text><text x="244" y="260" text-anchor="middle" fill="#999" font-size="8" font-family="monospace">2045</text><text x="374" y="260" text-anchor="middle" fill="#999" font-size="8" font-family="monospace">2055</text><text x="504" y="260" text-anchor="middle" fill="#999" font-size="8" font-family="monospace">2065</text><text x="624" y="260" text-anchor="middle" fill="#999" font-size="8" font-family="monospace">2076</text>
+      <polyline points="64,243 154,231 244,178 374,130 504,75 624,28" fill="none" stroke="#22c55e" stroke-width="2.5"/>
+      <circle cx="64" cy="243" r="3.5" fill="#22c55e"/><circle cx="154" cy="231" r="3.5" fill="#22c55e"/><circle cx="244" cy="178" r="3.5" fill="#22c55e"/><circle cx="374" cy="130" r="3.5" fill="#22c55e"/><circle cx="504" cy="75" r="3.5" fill="#22c55e"/><circle cx="624" cy="28" r="3.5" fill="#22c55e"/>
+      <polyline points="64,243 154,234 244,198 374,163 504,134 624,124" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+      <circle cx="64" cy="243" r="3.5" fill="#f59e0b"/><circle cx="154" cy="234" r="3.5" fill="#f59e0b"/><circle cx="244" cy="198" r="3.5" fill="#f59e0b"/><circle cx="374" cy="163" r="3.5" fill="#f59e0b"/><circle cx="504" cy="134" r="3.5" fill="#f59e0b"/><circle cx="624" cy="124" r="3.5" fill="#f59e0b"/>
+      <polyline points="64,244 154,241 244,234 374,226 504,220 624,217" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="6,3"/>
+      <circle cx="64" cy="244" r="3" fill="#ef4444"/><circle cx="624" cy="217" r="3" fill="#ef4444"/>
+      <line x1="64" y1="28" x2="64" y2="244" stroke="#ccc" stroke-width="1"/><line x1="64" y1="244" x2="684" y2="244" stroke="#ccc" stroke-width="1"/>
+    </svg>
+    <div style="padding-top:10px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;align-items:center;gap:8px;font-size:10px;color:#555"><div style="width:20px;height:3px;background:#22c55e;flex-shrink:0"></div>Optimistic €150T</div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:10px;color:#555"><div style="width:20px;height:3px;background:#f59e0b;flex-shrink:0"></div>Base Case €80T</div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:10px;color:#555"><div style="width:20px;height:3px;background:#ef4444;flex-shrink:0"></div>Conservative €15T</div>
+    </div>
+  </div>
+</div>
+
+<!-- VALUE FUNNEL + SECTOR -->
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:2px">
+  <div class="c"><div class="lbl"><span class="n">⚡</span>Value Creation Funnel</div>
+    <div style="display:flex;flex-direction:column;gap:4px;margin-top:8px">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#c0392b"><span style="font-size:11px;color:#fff">Germany Raw Data</span><span style="font-size:14px;font-weight:900;color:#ffd700">€2–5T</span></div>
+      <div style="text-align:center;font-size:10px;color:var(--a)">↓ Digitization + Protection</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#e74c3c"><span style="font-size:11px;color:#fff">After Digitization &amp; Protection</span><span style="font-size:14px;font-weight:900;color:#ffd700">€8–20T</span></div>
+      <div style="text-align:center;font-size:10px;color:var(--a)">↓ AI Model Training</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#d97706"><span style="font-size:11px;color:#fff">After AI Model Training</span><span style="font-size:14px;font-weight:900;color:#ffd700">€30–70T</span></div>
+      <div style="text-align:center;font-size:10px;color:var(--a)">↓ Robots + Cores</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:#16a34a"><span style="font-size:11px;color:#fff">After Robots &amp; Cores</span><span style="font-size:16px;font-weight:900;color:#ffd700">€80–150T</span></div>
+      <div style="margin-top:8px;padding:12px;background:#fafafa;border:1px solid var(--b);text-align:center"><div style="font-size:9px;color:var(--m);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px">Value Multiplier</div><div style="font-size:26px;font-weight:900;color:var(--a)">×30 — ×75</div></div>
+    </div>
+  </div>
+  <div class="c"><div class="lbl"><span class="n">📦</span>Breakdown by Sector</div>
+    <div style="background:#c0392b;padding:12px;margin-bottom:6px"><div style="font-size:11px;font-weight:700;color:#fff;margin-bottom:8px">Industry &amp; Auto</div><div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.2);padding-bottom:4px;margin-bottom:4px"><span style="font-size:10px;color:rgba(255,255,255,.9)">BMW / Mercedes / VW</span><span style="font-size:10px;color:#ffd700;font-weight:700">€18–35T</span></div><div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.2);padding-bottom:4px;margin-bottom:4px"><span style="font-size:10px;color:rgba(255,255,255,.9)">Siemens / BASF / SAP</span><span style="font-size:10px;color:#ffd700;font-weight:700">€12–22T</span></div><div style="display:flex;justify-content:space-between"><span style="font-size:10px;color:rgba(255,255,255,.9)">Mittelstand (4M)</span><span style="font-size:10px;color:#ffd700;font-weight:700">€8–18T</span></div></div>
+    <div style="background:#16a34a;padding:12px;margin-bottom:6px"><div style="font-size:11px;font-weight:700;color:#fff;margin-bottom:8px">Medicine &amp; Science</div><div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.2);padding-bottom:4px;margin-bottom:4px"><span style="font-size:10px;color:rgba(255,255,255,.9)">Genomic data (84M people)</span><span style="font-size:10px;color:#ffd700;font-weight:700">€15–30T</span></div><div style="display:flex;justify-content:space-between"><span style="font-size:10px;color:rgba(255,255,255,.9)">50yr clinical data</span><span style="font-size:10px;color:#ffd700;font-weight:700">€10–20T</span></div></div>
+    <div style="background:#1d4ed8;padding:12px"><div style="font-size:11px;font-weight:700;color:#fff;margin-bottom:8px">Government &amp; Finance</div><div style="display:flex;justify-content:space-between"><span style="font-size:10px;color:rgba(255,255,255,.9)">Gov. records + financial data</span><span style="font-size:10px;color:#ffd700;font-weight:700">€5–12T</span></div></div>
+  </div>
+</div>
+
+<!-- GROWTH TIMELINE + METRICS -->
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:2px">
+  <div class="c"><div class="lbl"><span class="n">📅</span>Growth Timeline</div>
+    <div style="display:flex;flex-direction:column;gap:2px;margin-top:6px">
+      <div style="display:flex;gap:12px;padding:10px;background:#fafafa;border-left:3px solid #ef4444"><div style="width:10px;height:10px;border-radius:50%;background:#ef4444;flex-shrink:0;margin-top:3px"></div><div><div style="font-size:10px;color:#ef4444;font-weight:700">2026–2030</div><div style="font-size:11px;color:#333">Digitization begins</div><div style="font-size:12px;color:var(--a);font-weight:700">€0.5–2T</div></div></div>
+      <div style="display:flex;gap:12px;padding:10px;background:#fafafa;border-left:3px solid #f59e0b"><div style="width:10px;height:10px;border-radius:50%;background:#f59e0b;flex-shrink:0;margin-top:3px"></div><div><div style="font-size:10px;color:#f59e0b;font-weight:700">2031–2035</div><div style="font-size:11px;color:#333">First-gen AI models trained</div><div style="font-size:12px;color:var(--a);font-weight:700">€5–15T</div></div></div>
+      <div style="display:flex;gap:12px;padding:10px;background:#fafafa;border-left:3px solid #22c55e"><div style="width:10px;height:10px;border-radius:50%;background:#22c55e;flex-shrink:0;margin-top:3px"></div><div><div style="font-size:10px;color:#22c55e;font-weight:700">2036–2045</div><div style="font-size:11px;color:#333">Robotization</div><div style="font-size:12px;color:var(--a);font-weight:700">€25–60T</div></div></div>
+      <div style="display:flex;gap:12px;padding:10px;background:#fafafa;border-left:3px solid var(--t)"><div style="width:10px;height:10px;border-radius:50%;background:var(--t);flex-shrink:0;margin-top:3px"></div><div><div style="font-size:10px;color:var(--t);font-weight:700">2046–2076</div><div style="font-size:11px;color:#333">AGI-level systems</div><div style="font-size:14px;color:var(--t);font-weight:900">€80–150T</div></div></div>
+    </div>
+  </div>
+  <div class="c"><div class="lbl"><span class="n">📊</span>Germany Data — Key Metrics</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px">
+      <div style="padding:14px;background:#fafafa;border:1px solid var(--b);border-top:3px solid var(--a);text-align:center"><div style="font-size:22px;font-weight:900;color:var(--a)">84M</div><div style="font-size:9px;color:var(--m);text-transform:uppercase;margin-top:3px">People</div></div>
+      <div style="padding:14px;background:#fafafa;border:1px solid var(--b);border-top:3px solid var(--a);text-align:center"><div style="font-size:22px;font-weight:900;color:var(--a)">50+ yrs</div><div style="font-size:9px;color:var(--m);text-transform:uppercase;margin-top:3px">Historical depth</div></div>
+      <div style="padding:14px;background:#fafafa;border:1px solid var(--b);border-top:3px solid var(--t);text-align:center"><div style="font-size:22px;font-weight:900;color:var(--t)">×75</div><div style="font-size:9px;color:var(--m);text-transform:uppercase;margin-top:3px">Value multiplier</div></div>
+      <div style="padding:14px;background:#fafafa;border:1px solid var(--b);border-top:3px solid #22c55e;text-align:center"><div style="font-size:22px;font-weight:900;color:#16a34a">€150T</div><div style="font-size:9px;color:var(--m);text-transform:uppercase;margin-top:3px">Maximum estimate</div></div>
+    </div>
+    <div style="margin-top:8px;padding:12px;background:#f0fff4;border:1px solid #22c55e"><div style="font-size:9px;color:#16a34a;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;font-weight:700">Life Extension</div><div style="font-size:18px;font-weight:900;color:#16a34a">400 — 1500</div><div style="font-size:10px;color:var(--m)">million human-years</div></div>
+  </div>
+</div>
+
+<!-- TECH VALIDATION -->
+<div class="sec" style="margin-top:32px;border-top:1px solid var(--b);padding-top:20px">Technical Validation — AGI · NiAH Test</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:2px">
+  <div class="c" style="border-top:3px solid var(--a)"><div class="lbl"><span class="n">🏆</span>Why This Architecture Is Unique</div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="padding:10px;background:#fff8f6;border-left:3px solid var(--a)"><div style="font-size:9px;color:var(--a);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;font-weight:700">What the logs prove</div><div style="font-size:11px;color:#333;line-height:1.6">AGI learns logical structure from pure noise — untrained, random bytes. No transformer. No labels.</div></div>
+      <div style="padding:10px;background:#f5f5f5;border-left:3px solid var(--t)"><div style="font-size:9px;color:var(--t);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;font-weight:700">Absolute uniqueness</div><div style="font-size:11px;color:#333;line-height:1.6">No LLM (GPT-4, Claude, Gemini) starts cold and reaches 100% at 64k. <strong style="color:var(--a)">Architecture-level emergence.</strong></div></div>
+      <div style="padding:10px;background:#f0fff4;border-left:3px solid #22c55e"><div style="font-size:9px;color:#16a34a;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;font-weight:700">Strategic implication</div><div style="font-size:11px;color:#333;line-height:1.6">Training cost <strong style="color:#16a34a">↓5–20×</strong>. Sovereign perimeter deployment viable.</div></div>
+    </div>
+  </div>
+  <div class="c"><div class="lbl"><span class="n">⚙</span>NiAH Test Results</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px">
+      <div style="padding:12px;background:#fafafa;border:1px solid var(--b);border-top:3px solid var(--a);text-align:center"><div style="font-size:24px;font-weight:900;color:var(--a)">64k</div><div style="font-size:9px;color:var(--m);text-transform:uppercase;margin-top:3px">Max context</div></div>
+      <div style="padding:12px;background:#fafafa;border:1px solid var(--b);border-top:3px solid #22c55e;text-align:center"><div style="font-size:24px;font-weight:900;color:#16a34a">100%</div><div style="font-size:9px;color:var(--m);text-transform:uppercase;margin-top:3px">100 consec. hits</div></div>
+      <div style="padding:12px;background:#fafafa;border:1px solid var(--b);border-top:3px solid var(--t);text-align:center"><div style="font-size:24px;font-weight:900;color:var(--t)">Cold</div><div style="font-size:9px;color:var(--m);text-transform:uppercase;margin-top:3px">Start from scratch</div></div>
+      <div style="padding:12px;background:#fafafa;border:1px solid var(--b);border-top:3px solid #f59e0b;text-align:center"><div style="font-size:18px;font-weight:900;color:#d97706">64B→64k</div><div style="font-size:9px;color:var(--m);text-transform:uppercase;margin-top:3px">Curriculum scaling</div></div>
+    </div>
+    
+  </div>
+</div>
+
+<div class="mbar">
+  <div class="mb"><span class="v">Pre-seed</span><span class="l">Stage</span></div>
+  <div class="mb"><span class="v">€1M–100M</span><span class="l">Ask</span></div>
+  <div class="mb"><span class="v">€5–15B</span><span class="l">2030 Base Case</span></div>
+  <div class="mb"><span class="v">€50–150B</span><span class="l">2046 Base Case</span></div>
+  <div class="mb"><span class="v" style="color:var(--a)">May 29</span><span class="l">SPRIND Deadline</span></div>
+</div>
+
+<!-- AI COMPANIES -->
+<div class="sec" style="margin-top:32px;border-top:1px solid var(--b);padding-top:20px">AI Companies — Valuation &amp; Funding (B$) · 2026</div>
+<div class="chart">
+  <div class="ctitle">Valuation vs Total Funding — Log Scale</div>
+  <svg viewBox="0 0 820 300" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg">
+    <line x1="68" y1="24" x2="804" y2="24" stroke="#e0e0e0" stroke-width="1"/><line x1="68" y1="77" x2="804" y2="77" stroke="#e0e0e0" stroke-width="1"/><line x1="68" y1="130" x2="804" y2="130" stroke="#e0e0e0" stroke-width="1"/><line x1="68" y1="183" x2="804" y2="183" stroke="#e0e0e0" stroke-width="1"/><line x1="68" y1="244" x2="804" y2="244" stroke="#ccc" stroke-width="1"/>
+    <text x="64" y="28" text-anchor="end" fill="#999" font-size="9" font-family="monospace">$1000B</text><text x="64" y="81" text-anchor="end" fill="#999" font-size="9" font-family="monospace">$100B</text><text x="64" y="134" text-anchor="end" fill="#999" font-size="9" font-family="monospace">$10B</text><text x="64" y="187" text-anchor="end" fill="#999" font-size="9" font-family="monospace">$1B</text>
+    <rect x="91" y="82" width="34" height="162" fill="#ff7a3d" rx="2"/><rect x="127" y="134" width="34" height="110" fill="#ff7a3d" opacity="0.3" rx="2"/><text x="108" y="78" text-anchor="middle" fill="#ff7a3d" font-size="8" font-family="monospace" font-weight="bold">950</text>
+    <rect x="181" y="86" width="34" height="158" fill="#E84B14" rx="2"/><rect x="217" y="105" width="34" height="139" fill="#E84B14" opacity="0.3" rx="2"/><text x="198" y="82" text-anchor="middle" fill="#E84B14" font-size="8" font-family="monospace" font-weight="bold">852</text>
+    <rect x="271" y="88" width="34" height="156" fill="#4a8fff" rx="2"/><text x="288" y="84" text-anchor="middle" fill="#4a8fff" font-size="8" font-family="monospace" font-weight="bold">800</text>
+    <rect x="361" y="112" width="34" height="132" fill="#c8a96e" rx="2"/><rect x="397" y="148" width="34" height="96" fill="#c8a96e" opacity="0.3" rx="2"/><text x="378" y="108" text-anchor="middle" fill="#c8a96e" font-size="8" font-family="monospace" font-weight="bold">250</text>
+    <rect x="451" y="157" width="34" height="87" fill="#22c55e" rx="2"/><rect x="487" y="208" width="34" height="36" fill="#22c55e" opacity="0.3" rx="2"/><text x="468" y="153" text-anchor="middle" fill="#22c55e" font-size="8" font-family="monospace" font-weight="bold">51</text>
+    <rect x="541" y="183" width="34" height="61" fill="#a78bfa" rx="2"/><rect x="577" y="228" width="34" height="16" fill="#a78bfa" opacity="0.3" rx="2"/><text x="558" y="179" text-anchor="middle" fill="#a78bfa" font-size="8" font-family="monospace" font-weight="bold">20</text>
+    <rect x="631" y="183" width="34" height="61" fill="#67e8f9" rx="2"/><rect x="667" y="234" width="34" height="10" fill="#67e8f9" opacity="0.3" rx="2"/><text x="648" y="179" text-anchor="middle" fill="#67e8f9" font-size="8" font-family="monospace" font-weight="bold">20</text>
+    <rect x="721" y="190" width="34" height="54" fill="#f472b6" rx="2"/><rect x="757" y="207" width="34" height="37" fill="#f472b6" opacity="0.3" rx="2"/><text x="738" y="186" text-anchor="middle" fill="#f472b6" font-size="8" font-family="monospace" font-weight="bold">14</text>
+    <text x="108" y="260" text-anchor="middle" fill="#999" font-size="7.5" font-family="monospace">Anthropic</text><text x="198" y="260" text-anchor="middle" fill="#999" font-size="7.5" font-family="monospace">OpenAI</text><text x="288" y="260" text-anchor="middle" fill="#999" font-size="7.5" font-family="monospace">G.DeepMind</text><text x="378" y="260" text-anchor="middle" fill="#999" font-size="7.5" font-family="monospace">xAI</text><text x="468" y="260" text-anchor="middle" fill="#999" font-size="7.5" font-family="monospace">DeepSeek</text><text x="558" y="260" text-anchor="middle" fill="#999" font-size="7.5" font-family="monospace">Perplexity</text><text x="648" y="260" text-anchor="middle" fill="#999" font-size="7.5" font-family="monospace">AlephAlpha</text><text x="738" y="260" text-anchor="middle" fill="#999" font-size="7.5" font-family="monospace">Mistral</text>
+    <rect x="72" y="278" width="10" height="6" fill="#888" rx="1"/><text x="86" y="285" fill="#999" font-size="9" font-family="monospace">Valuation</text><rect x="162" y="278" width="10" height="6" fill="#888" opacity="0.3" rx="1"/><text x="176" y="285" fill="#999" font-size="9" font-family="monospace">Total Funding</text>
+    <line x1="68" y1="24" x2="68" y2="244" stroke="#ccc" stroke-width="1"/><line x1="68" y1="244" x2="804" y2="244" stroke="#ccc" stroke-width="1"/>
+  </svg>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:2px">
+  <div class="mb"><span class="v">$2,959B</span><span class="l">Total Valuation</span></div>
+  <div class="mb"><span class="v">$330B</span><span class="l">Total Funding</span></div>
+  <div class="mb"><span class="v" style="color:var(--a)">~12x</span><span class="l">Avg Val/Fund</span></div>
+  <div class="mb"><span class="v">AGI Labs</span><span class="l">Entry Point</span></div>
+</div>
+
+<!-- GLOBAL AI MARKET SIZE -->
+<div class="chart" style="margin-top:2px">
+  <div class="ctitle">Global AI Market Size</div>
+  <svg viewBox="0 0 700 240" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg">
+    <!-- log scale: min=0.5T, max=120T
+         log10(0.5)=−0.301, log10(120)=2.079, span=2.38, cH=182
+         y = 210 - (log10(v)+0.301)/2.38*182
+         0.5T  → y=210
+         1T    → y=210-23=187
+         5T    → y=210-70=140
+         10T   → y=210-93=117
+         15T   → y=210-106=104
+         80T   → y=210-162=48
+         100T  → y=210-170=40
+    -->
+    <line x1="64" y1="40"  x2="684" y2="40"  stroke="#e0e0e0" stroke-width="1"/>
+    <line x1="64" y1="117" x2="684" y2="117" stroke="#e0e0e0" stroke-width="1"/>
+    <line x1="64" y1="187" x2="684" y2="187" stroke="#e0e0e0" stroke-width="1"/>
+    <line x1="64" y1="210" x2="684" y2="210" stroke="#ccc"    stroke-width="1"/>
+    <text x="60" y="44"  text-anchor="end" fill="#999" font-size="9" font-family="monospace">$100T</text>
+    <text x="60" y="121" text-anchor="end" fill="#999" font-size="9" font-family="monospace">$10T</text>
+    <text x="60" y="191" text-anchor="end" fill="#999" font-size="9" font-family="monospace">$1T</text>
+    <text x="60" y="214" text-anchor="end" fill="#E84B14" font-size="9" font-family="monospace" font-weight="bold">$0.5T</text>
+    <text x="140" y="228" text-anchor="middle" fill="#999" font-size="10" font-family="monospace" font-weight="bold">2025</text>
+    <text x="380" y="228" text-anchor="middle" fill="#999" font-size="10" font-family="monospace" font-weight="bold">2035</text>
+    <text x="620" y="228" text-anchor="middle" fill="#999" font-size="10" font-family="monospace" font-weight="bold">2045</text>
+    <!-- points: 2025=$5T→y=140, 2035=$15T→y=104, 2045=$80T→y=48 -->
+    <polyline points="140,140 380,104 620,48" fill="none" stroke="#0a0a0a" stroke-width="3.5"/>
+    <circle cx="140" cy="140" r="9" fill="#E84B14"/>
+    <circle cx="380" cy="104" r="9" fill="#E84B14"/>
+    <circle cx="620" cy="48"  r="9" fill="#E84B14"/>
+    <!-- ring around 2025 to highlight it's not zero -->
+    <circle cx="140" cy="140" r="15" fill="none" stroke="#E84B14" stroke-width="1.5" opacity="0.4"/>
+    <text x="140" y="122" text-anchor="middle" fill="#0a0a0a" font-size="12" font-family="monospace" font-weight="bold">$5T</text>
+    <text x="380" y="86"  text-anchor="middle" fill="#0a0a0a" font-size="12" font-family="monospace" font-weight="bold">$15T</text>
+    <text x="620" y="30"  text-anchor="middle" fill="#0a0a0a" font-size="12" font-family="monospace" font-weight="bold">$80T</text>
+    <!-- TODAY label -->
+    <line x1="140" y1="28" x2="140" y2="140" stroke="#ccc" stroke-width="1" stroke-dasharray="3,3"/>
+    <text x="146" y="42" fill="#888" font-size="8" font-family="monospace">TODAY</text>
+    <line x1="64" y1="28"  x2="64"  y2="210" stroke="#ccc" stroke-width="1"/>
+    <line x1="64" y1="210" x2="684" y2="210" stroke="#ccc" stroke-width="1"/>
+  </svg>
+    <line x1="64" y1="28"  x2="64"  y2="210" stroke="#ccc" stroke-width="1"/>
+    <line x1="64" y1="210" x2="684" y2="210" stroke="#ccc" stroke-width="1"/>
+  </svg>
+</div>
+
+<!-- FUND DISTRIBUTION -->
+<div class="sec" style="margin-top:32px;border-top:1px solid var(--b);padding-top:20px">Fund Distribution</div>
+<div class="c"><div style="font-size:10px;color:var(--m);margin-bottom:10px;line-height:1.6">Share of the raised round. 80% held in reserves &mdash; capital preserved, not burned. 20% deployed as productive capital, including 5% for marketing &amp; sales; the rest of growth is organic (Revolut and ChatGPT pattern).</div><svg viewBox="0 0 600 340" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg"><path d="M 346.0 90.3 A 92 92 0 0 1 372.1 112.9 L 343.1 135.8 A 55 55 0 0 0 327.5 122.4 Z" fill="#E84B14"/><path d="M 372.1 112.9 A 92 92 0 0 1 384.0 132.6 L 350.2 147.6 A 55 55 0 0 0 343.1 135.8 Z" fill="#d97706"/><path d="M 384.0 132.6 A 92 92 0 0 1 391.5 160.4 L 354.7 164.3 A 55 55 0 0 0 350.2 147.6 Z" fill="#8b5cf6"/><path d="M 391.5 160.4 A 92 92 0 0 1 392.0 171.9 L 355.0 171.2 A 55 55 0 0 0 354.7 164.3 Z" fill="#f59e0b"/><path d="M 392.0 171.9 A 92 92 0 0 1 391.7 177.7 L 354.8 174.6 A 55 55 0 0 0 355.0 171.2 Z" fill="#22c55e"/><path d="M 391.7 177.7 A 92 92 0 0 1 390.0 189.1 L 353.8 181.4 A 55 55 0 0 0 354.8 174.6 Z" fill="#4a8fff"/><path d="M 390.0 189.1 A 92 92 0 0 1 210.0 150.9 L 246.2 158.6 A 55 55 0 0 0 353.8 181.4 Z" fill="#0a0a0a"/><path d="M 210.0 150.9 A 92 92 0 0 1 346.0 90.3 L 327.5 122.4 A 55 55 0 0 0 246.2 158.6 Z" fill="#9ca3af"/><text x="300" y="167" text-anchor="middle" font-size="22" font-weight="900" fill="#0a0a0a" font-family="monospace">80%</text><text x="300" y="184" text-anchor="middle" font-size="8" fill="#888" font-family="monospace" letter-spacing="1">RESERVED</text><polyline points="360.1,100.4 430,55 440,55" fill="none" stroke="#ccc" stroke-width="1"/><rect x="444" y="49" width="11" height="11" fill="#E84B14"/><text x="462" y="58" font-size="11" fill="#333" font-family="monospace"><tspan font-weight="800">6%</tspan>  Compute / GPU</text><polyline points="378.7,122.3 430,107 440,107" fill="none" stroke="#ccc" stroke-width="1"/><rect x="444" y="101" width="11" height="11" fill="#d97706"/><text x="462" y="110" font-size="11" fill="#333" font-family="monospace"><tspan font-weight="800">4%</tspan>  Core R&amp;D</text><polyline points="388.9,146.2 430,159 440,159" fill="none" stroke="#ccc" stroke-width="1"/><rect x="444" y="153" width="11" height="11" fill="#8b5cf6"/><text x="462" y="162" font-size="11" fill="#333" font-family="monospace"><tspan font-weight="800">5%</tspan>  Marketing &amp; Sales</text><polyline points="391.9,166.1 430,211 440,211" fill="none" stroke="#ccc" stroke-width="1"/><rect x="444" y="205" width="11" height="11" fill="#f59e0b"/><text x="462" y="214" font-size="11" fill="#333" font-family="monospace"><tspan font-weight="800">2%</tspan>  Data curation</text><polyline points="391.9,174.8 430,263 440,263" fill="none" stroke="#ccc" stroke-width="1"/><rect x="444" y="257" width="11" height="11" fill="#22c55e"/><text x="462" y="266" font-size="11" fill="#333" font-family="monospace"><tspan font-weight="800">1%</tspan>  Security / infra</text><polyline points="391.0,183.4 430,315 440,315" fill="none" stroke="#ccc" stroke-width="1"/><rect x="444" y="309" width="11" height="11" fill="#4a8fff"/><text x="462" y="318" font-size="11" fill="#333" font-family="monospace"><tspan font-weight="800">2%</tspan>  Legal / IP</text><polyline points="262.6,86.0 176,120 168,120" fill="none" stroke="#ccc" stroke-width="1"/><rect x="157" y="114" width="11" height="11" fill="#9ca3af"/><text x="150" y="123" text-anchor="end" font-size="11" fill="#333" font-family="monospace">30%  Backup Reserve</text><polyline points="280.9,260.0 176,235 168,235" fill="none" stroke="#ccc" stroke-width="1"/><rect x="157" y="229" width="11" height="11" fill="#0a0a0a"/><text x="150" y="238" text-anchor="end" font-size="11" fill="#333" font-family="monospace">50%  Main Reserve</text></svg><div style="margin-top:10px;display:flex;gap:2px"><div style="flex:1;padding:9px;background:#fff8f6;border-left:3px solid var(--a);text-align:center"><div style="font-size:16px;font-weight:900;color:var(--a)">5%</div><div style="font-size:9px;color:var(--m);text-transform:uppercase;letter-spacing:1px">Marketing &amp; sales</div></div><div style="flex:1;padding:9px;background:#f0fff4;border-left:3px solid #22c55e;text-align:center"><div style="font-size:16px;font-weight:900;color:#16a34a">Organic</div><div style="font-size:9px;color:var(--m);text-transform:uppercase;letter-spacing:1px">Growth engine</div></div></div></div>
+
+<footer>
+  <div style="font-size:14px;font-weight:900;color:var(--t);letter-spacing:2px;text-transform:uppercase">AGI Labs GmbH · Karlsruhe · KIT</div>
+  
+  <div style="font-size:10px;color:var(--a);letter-spacing:2px;text-transform:uppercase;font-weight:700">Own the Core</div>
+</footer>
+
+</body>
+</html>
